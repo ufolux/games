@@ -1,0 +1,4 @@
+// 乱点的人：堵住就翻沙，看会不会有翻多少次都救不回来的死局。node stress.js 起 止 [每关几遍]
+const J=process.env.J||__dirname+'/../game/js/',{Play}=require(J+'play.js'),{Levels}=require(J+'levels.js'),{Pics}=require(J+'pics.js'),[a,b,n]=[+process.argv[2]||0,+process.argv[3]||30,+process.argv[4]||4];let bad=0,mx=0;
+for(let i=a;i<b;i++)for(let q=0;q<n;q++){const P=Play.create(Levels[i],Pics.get(i),q*13+1);let w=0,s=0,t=0;for(;t<60*400&&P.over!=='win';t++){P.step();if(P.over==='stuck'){s++;const l=P.sand.left;P.turn();P.mark=l;if(s>25)break}if(w-->0)continue;const e=Play.bot(P,q%2?.5:0,Math.random);if(e){P.go(e);w=10}}mx=Math.max(mx,s);if(P.over!=='win'){bad++;console.log(i+1,'死局 翻',s,'剩沙',P.sand.left,'秒',t/60|0,P.riders.map(r=>r.st+' '+r.c+' '+(r.cap-r.got)).join('; '))}}
+console.log(a+1,'到',b,bad?'死局 '+bad:'没有死局','最多翻',mx);process.exit(bad?1:0);

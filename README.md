@@ -14,6 +14,7 @@
 | [长狗出门 / Long Dogs Out](https://skyfly.xyz/games/long-dogs-out/) | 点一只腊肠狗，它就朝头的方向跑出去，别撞上别的狗。60 关加无尽模式。 | [`games/long-dogs-out`](games/long-dogs-out) |
 | [上错船了 / Wrong Boat](https://skyfly.xyz/games/wrong-boat/) | 点两只小动物互换座位，让每条龙舟只坐一种。50 关，还能赛龙舟、两人同屏、下战书。 | [`games/wrong-boat`](games/wrong-boat) |
 | [羊毛出在羊身上 / Bare Sheep](https://skyfly.xyz/games/sheep-knit/) | 牵彩色的羊去织画，挨着织好的地方接着织，别把羊圈挤满。40 张画，还能织自己的照片。 | [`games/sheep-knit`](games/sheep-knit) |
+| [小象搬沙 / Trunkful](https://skyfly.xyz/games/trunkful/) | 放小象上路，用鼻子吸走沙画底下同色的沙，把整幅画搬空。30 关。 | [`games/trunkful`](games/trunkful) |
 
 ## 目录
 

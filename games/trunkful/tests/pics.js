@@ -1,0 +1,7 @@
+// 把三十幅沙画和两种小象画出来看
+const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas'),J=(process.env.J||__dirname+'/../game/js/'),{Pics}=require(J+'pics.js'),{Art}=require(J+'art.js'),OUT=process.env.OUT||'.';
+const c=createCanvas(6*250,5*165),x=c.getContext('2d');x.fillStyle='#ddd';x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;
+for(let i=0;i<Pics.n;i++){const p=Pics.get(i),L=Art.lut(p.pal),k=createCanvas(120,72),y=k.getContext('2d'),d=y.createImageData(120,72),b=new Uint32Array(d.data.buffer);p.col.forEach((v,j)=>b[j]=L[v][p.sh[j]]);y.putImageData(d,0,0);x.drawImage(k,(i%6)*250+5,(i/6|0)*165+5,240,144);x.fillStyle='#000';x.font='12px sans-serif';x.fillText((i+1)+' '+p.en+' '+p.pal.map((q,j)=>q+Math.round(p.cnt[j]/86.4)).join(' '),(i%6)*250+5,(i/6|0)*165+161)}
+fs.writeFileSync(OUT+'/pics.png',c.toBuffer('image/png'));
+const e=createCanvas(1400,560),z=e.getContext('2d');z.fillStyle='#ecd8a0';z.fillRect(0,0,1400,560);'ntrywgpkobim'.split('').forEach((q,i)=>{z.save();z.translate(60+i*110,90);Art.above(z,[60,80,100][i%3],[90,107,125][i%3],q,{walk:i});z.restore();z.save();z.translate(60+i*110,300);Art.side(z,95,q,{fill:i/11,walk:i,full:i===11,trunk:i%2&&i<11?[52,-125]:null});z.restore();z.save();z.translate(60+i*110,420);Art.side(z,42,q,{fill:1-i/11,walk:i,trunk:i%2?[23,-55]:null});z.restore();z.save();z.translate(60+i*110,500);Art.above(z,30,45,q);z.restore()});
+fs.writeFileSync(OUT+'/eles.png',e.toBuffer('image/png'));
