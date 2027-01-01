@@ -1,0 +1,6 @@
+const {make,sheet}=require('./h.js'),{Rules}=require(__dirname+'/../game/js/rules.js');
+let a=make(390,844,1.2),o=[];a.run(.3);o.push(a.copy());a.tap('start');a.run(.45);o.push(a.copy());a.run(.7);o.push(a.copy());
+a.app.open('lv',5);a.run(.2);const B=a.app.play.B;const bad=B.dogs.find(d=>{const k=Rules.block(B,d);return k&&k.gap>0})||B.dogs.find(d=>Rules.block(B,d));a.dog(bad);for(let i=0;i<60&&!a.app.play.bumps;i++)a.app.tick(1/60);a.run(.05);o.push(a.copy());a.run(1);a.dog(Rules.movable(B)[0]);a.dog(Rules.movable(B)[0]);a.run(.18);o.push(a.copy());sheet(o,'l1');
+o=[];a.app.open('lv',28);a.run(.2);const q=a.app.play.B,f=Rules.movable(q)[1],p=a.app.toS(f.T.at(f.T.n)[0],f.T.at(f.T.n)[1]);a.app.down(1,...p);a.run(.3);o.push(a.copy());a.app.cancel();a.tap('hint');a.run(.3);o.push(a.copy());
+a.app.open('lv',59);a.run(.2);o.push(a.copy());a.tap('zoom');a.run(.3);o.push(a.copy());a.tap('levels');a.run(.1);o.push(a.copy());sheet(o,'l2');
+o=[];a=make(390,844,1.2,'en');a.run(.1);o.push(a.copy());a.app.open('lv',4);while(a.app.play.B.left){a.dog(Rules.movable(a.app.play.B)[0]);a.run(.1)}a.run(1.2);o.push(a.copy());a.run(2.5);o.push(a.copy());a.app.open('lv',20);for(let i=0;i<3;i++){const B=a.app.play.B;a.dog(B.dogs.find(d=>!d.red&&!Rules.asleep(B,d)&&Rules.block(B,d)));a.run(1)}a.run(1.3);o.push(a.copy());a=make(360,640,1.2,'en');o.push(a.copy());sheet(o,'l3');

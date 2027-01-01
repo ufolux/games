@@ -1,0 +1,5 @@
+import './env.mjs'; import { DEVICES } from '../game/js/devices.js'; // 面积核对：三角化有没有漏面
+import { Build, outline } from '../game/js/geo.js';
+const poly = a => Math.abs(a.reduce((s, q, i) => { const o = a[(i + 1) % a.length]; return s + q[0] * o[1] - o[0] * q[1]; }, 0) / 2); const cap0 = Build.prototype.cap; let bad = 0, n = 0;
+Build.prototype.cap = function (p, z, d, h = []) { const i0 = this.p.length, mt = this.mt.clone(), nm = this.nm; this.at(); cap0.call(this, p, z, d, h); let A = 0; for (let i = i0; i < this.p.length; i += 9) { const q = this.p; A += Math.abs((q[i + 3] - q[i]) * (q[i + 7] - q[i + 1]) - (q[i + 6] - q[i]) * (q[i + 4] - q[i + 1])) / 2; } this.p.length = i0; this.n.length = i0; this.c.length = i0; this.m.length = i0 / 3 * 4; this.mt = mt; this.nm = nm; const e = poly(p) - h.reduce((s, q) => s + poly(q), 0); n++; if (Math.abs(A - e) > .01 * e) { bad++; console.log('area off', A.toFixed(3), e.toFixed(3), h.length); } return cap0.call(this, p, z, d, h); };
+for (const f of DEVICES) { f(); } console.log('caps', n, 'bad', bad);

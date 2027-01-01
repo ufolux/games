@@ -1,0 +1,12 @@
+// 出 60 关：每关试几十个种子，挑难度最接近目标的
+const fs=require('fs'),J=process.env.J||__dirname+'/../game/js/',{Gen}=require(J+'gen.js'),{Rules}=require(J+'rules.js'),{Shapes}=require(J+'shapes.js');
+const S=[ // [w,h,形状,目标难度]
+ [[4,5,'rect',1.1],[5,6,'rect',1.6],[6,7,'rect',2],[7,8,'round',2.4],[8,9,'heart',2.6],[8,10,'rect',3.2],[10,11,'circle',3.4],[9,12,'rect',4],[10,15,'bone',3.2],[10,13,'round',4.6],[11,14,'rect',5],[16,21,'house',5]],
+ [[9,12,'rect',3],[11,13,'paw',3.5],[10,14,'round',4.5],[13,14,'diamond',4.2],[11,15,'rect',5.5],[14,17,'mushroom',4],[12,16,'wave',5.5],[14,15,'heart',6],[12,17,'rect',7],[15,20,'tree',5.5],[13,18,'rect',8],[20,28,'bone',8]],
+ [[10,14,'rect',3.5],[14,16,'star',3.5],[12,16,'round',5],[17,15,'fish',5],[13,17,'rect',6.5],[16,19,'moon',5.5],[14,18,'ring',7],[16,18,'circle',7.5],[14,20,'rect',8.5],[17,21,'cup',7],[15,21,'rect',9.5],[24,33,'rect',10]],
+ [[12,16,'rect',5],[16,20,'house',5.5],[15,20,'round',7],[19,20,'butterfly',7],[15,22,'rect',9],[18,22,'cross',8],[17,23,'wave',9],[20,23,'heart',10],[17,24,'rect',11],[20,27,'bone',9],[19,26,'rect',12],[28,39,'round',12]],
+ [[14,19,'rect',6],[20,23,'paw',7],[18,24,'ring',9],[20,26,'mushroom',9],[19,26,'rect',12],[22,28,'star',9],[20,28,'round',13],[23,27,'circle',14],[21,30,'rect',15],[24,32,'tree',12],[24,34,'rect',17],[35,52,'rect',16]]];
+const out=[];S.forEach((ch,c)=>ch.forEach(([w,h,sh,hard],i)=>{const k=c*12+i,t=i/11,big=i===11,area=w*h;const o={w,h,mask:Shapes.maskOf(sh,w,h),len:[2,k<3?4:Math.round(6+Math.min(7,k/6))],bend:.35+.25*Math.min(1,k/30),trees:c===1||c>2?Math.round(area/(big?90:55)):0,sleep:c>=2?Math.max(2,Math.round(area/(big?110:75))):0};
+ let best=null,bs=1e9;for(let s=0;s<(big?16:60);s++){o.deep=[.1,.3,.7,1.3,2.2][s%5]*(k<4?.5:1);const L=Gen.make(o,k*1000+s),r=Rules.solve(L);if(!r.ok)continue;const holes=[...L.g].filter(q=>q==='.').length;let q=Math.abs(Math.log(r.hard/hard))*10+holes/area*60;if(k===0)q+=Math.abs(r.n-5)*2;if(q<bs){bs=q;best=[L,r,holes]}}
+ const [L,r,holes]=best;if(k===0)console.log(L.g.match(/.{4}/g).join('\n'));console.log(k+1,sh,w+'x'+h,'dogs',r.n,'hard',r.hard.toFixed(1),'/',hard,'first',r.first,'min',r.min,'holes',holes,'z',(L.z||[]).length);out.push(L)}));
+fs.writeFileSync(J+'levels.js',"// 60 关，由 tools/make-levels.js 生成；写法见 rules.js\n(typeof window === 'undefined' ? module.exports : window).Levels = [\n"+out.map(L=>JSON.stringify(L)).join(',\n')+'\n];\n');

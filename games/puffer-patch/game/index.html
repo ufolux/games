@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>河豚占座</title>
+<meta name="description" content="手机上玩的格子推理小游戏，英文名 Puffer Patch：每行、每列、每种颜色各坐一只河豚，谁也不能挨着谁。点一下打叉，连点两下放河豚，提示会讲清推理过程。60 关从 4×4 到 10×10，另有每日一局和随机局，可换礁石和剥果冻两套外观，中英文都有。A queens or star battle style logic puzzle with pufferfish.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#8fe6dc">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap">
+<style>
+:root{color-scheme:light}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#3db6c6}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="河豚占座 / Puffer Patch"></canvas>
+<div id="say" aria-live="polite"></div>
+<script src="logic.js"></script>
+<script src="levels.js"></script>
+<script src="lang.js"></script>
+<script src="sound.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

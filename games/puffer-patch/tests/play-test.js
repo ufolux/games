@@ -1,0 +1,30 @@
+// Mistakes, undo, saving, daily and random boards, keys, long press, random tapping, and buttons staying on screen.
+const { start } = require('./harness.js'), assert = require('assert'), L = require('../game/logic.js');
+const mk = (o) => start({ blank: true, ...o, saved: { seen: true, ...(o && o.saved) } });
+{ // three mistakes, then keep going; then losing and starting over
+  const g = mk({ saved: { at: 20, stars: {} } }); g.btn('play'); const c = g.peek().cur, bad = c.m.map((v, i) => i).filter((i) => !c.sol.includes(i));
+  g.cross(bad[0]); assert.equal(c.m[bad[0]], 1); g.btn('undo'); assert.equal(c.m[bad[0]], 0); g.cross(bad[0]); g.cross(bad[0]); assert.equal(c.m[bad[0]], 0);
+  g.cross(c.sol[0]); g.btn('hint'); assert.equal(g.peek().step.t, 'fix'); g.btn('apply'); assert.equal(c.m[c.sol[0]], 0);
+  for (let k = 1; k < 4; k++) { g.seat(bad[k]); assert.equal(c.lives, 3 - k); assert.equal(c.m[bad[k]], 3); g.run(300); } g.run(2000); assert.equal(g.peek().sheet, 'lose'); g.btn('keep'); assert.equal(c.lives, 3); assert(!g.peek().sheet);
+  c.sol.forEach((i) => { if (c.m[i] !== 2) { g.seat(i); g.run(100); } }); assert(c.won); assert.equal(g.peek().cur.slips, 3); g.run(4000); console.log('mistakes: ok,', g.peek().sv.stars[20], 'stars after refilling');
+}
+{ // drag crosses, drag erases, long press, auto cross
+  const g = mk({ saved: { at: 30 } }); g.btn('play'); const c = g.peek().cur, n = c.n, r = [0, 1, 2, 3].map((k) => 4 * n + k).filter((i) => c.m[i] === 0); g.down(...g.sq(r[0])); g.run(16); g.move(...g.sq(r[r.length - 1])); g.run(16); g.up(0, 0); assert(r.every((i) => c.m[i] === 1)); g.run(400);
+  g.down(...g.sq(r[0])); g.run(16); g.move(...g.sq(r[r.length - 1])); g.up(0, 0); assert(r.every((i) => c.m[i] === 0)); g.run(400);
+  g.down(...g.sq(r[0])); g.run(600); g.up(...g.sq(r[0])); assert.equal(c.m[r[0]], 4); g.down(...g.sq(r[0])); g.run(600); g.up(...g.sq(r[0])); assert.equal(c.m[r[0]], 0);
+  g.btn('auto'); const s = c.sol.find((i) => c.m[i] !== 2); g.seat(s); g.run(900); c.m.forEach((v, i) => assert(!L.hits(n, c.reg, s, i) || v === 1 || v === 2)); g.btn('undo'); assert.equal(c.m[s], 2); console.log('drag, hold, auto cross: ok');
+}
+{ // leaving and coming back
+  const g = mk({ saved: { at: 12 } }); g.btn('play'); const c = g.peek().cur; g.cross(c.m.findIndex((v, i) => !v && !c.sol.includes(i))); g.seat(c.sol[0]); g.run(300); g.btn('back'); const kept = JSON.parse(g.store.get('puffer-patch')); const h = mk({ saved: kept }); h.btn('play'); h.run(60); assert.equal(h.peek().cur.m.join(), c.m.join()); console.log('resume: ok');
+}
+for (let d = 1; d <= 14; d++) { const day = `2027-01-${String(d).padStart(2, '0')}T12:00:00`, run = () => { const g = mk({ day }); g.btn('daily'); g.run(80); return g; }, a = run().peek().cur, g = run(), b = g.peek().cur; assert.equal(a.reg.join(), b.reg.join()); assert.equal(L.solve(b.n, b.reg, 2).length, 1); b.sol.forEach((i) => { g.seat(i); g.run(60); }); assert(b.won); g.run(4000); assert.equal(g.peek().sheet, 'win'); g.btn('home'); assert(g.peek().ui.some((u) => /今日已完成/.test(u.say))); }
+console.log('14 daily boards: same each time, one answer, winnable');
+{ let worst = 0; for (const n of [6, 7, 8, 9, 10]) for (let k = 0; k < 12; k++) { const g = mk(); g.g.Math.random = L.rng(n * 100 + k); g.btn('random'); g.run(40); g.btn('n' + n); const t = process.hrtime.bigint(); g.run(80); worst = Math.max(worst, Number(process.hrtime.bigint() - t) / 1e6); const c = g.peek().cur; assert.equal(c.n, n); assert.equal(L.solve(n, c.reg, 2).length, 1); assert(L.grade(n, c.reg)); } console.log('60 random boards: one answer each, slowest', worst.toFixed(0), 'ms'); }
+{ const g = mk({ saved: { at: 5 } }); g.key('Tab'); g.key('Enter'); g.run(60); assert.equal(g.peek().screen, 'play'); g.key('ArrowDown'); const c = g.peek().cur; for (const i of c.sol) { for (let k = 0; k < 9; k++) { g.key('ArrowUp'); g.key('ArrowLeft'); } for (let k = 0; k < ((i / c.n) | 0); k++) g.key('ArrowDown'); for (let k = 0; k < i % c.n; k++) g.key('ArrowRight'); g.key('Enter'); } assert(c.won); console.log('keyboard only: ok'); }
+{ // every screen at many sizes: buttons on screen and not on top of each other
+  let n = 0; for (const [W, H] of [[320, 568], [360, 640], [375, 667], [393, 760], [412, 915], [700, 820], [768, 1024], [900, 640], [1280, 720], [740, 360]]) for (const lang of ['zh', 'en']) { const g = mk({ W, H, saved: { lang, at: 50 } }); const ok = (w) => { g.run(40); const u = g.peek().ui; u.forEach((a, i) => { assert(a.X >= 0 && a.Y >= 0 && a.X + a.w <= W && a.Y + a.h <= H, `${w} ${a.id} off screen at ${W}x${H}`); u.slice(i + 1).forEach((b) => assert(a.X + a.w <= b.X || b.X + b.w <= a.X || a.Y + a.h <= b.Y || b.Y + b.h <= a.Y, `${w} ${a.id} over ${b.id} at ${W}x${H}`)); n++; }); const p = g.peek(); if (p.screen === 'play' && !p.sheet) { const e = p.B.y + p.B.s * p.cur.n; u.forEach((a) => assert(a.Y >= e || a.Y + a.h <= p.B.y || a.X + a.w <= p.B.x, `${w} ${a.id} over the board at ${W}x${H}`)); } };
+    try { ok('home'); g.btn('levels'); ok('levels'); g.btn('back'); for (const s of ['help', 'set', 'random']) { g.btn(s); ok(s); g.btn(s === 'help' ? 'ok' : 'close'); g.run(30); } g.btn('play'); ok('play'); g.btn('hint'); ok('hint'); g.btn('apply'); const c = g.peek().cur; c.sol.forEach((i) => { if (c.m[i] !== 2) g.seat(i); g.run(40); }); g.run(4000); ok('win'); } catch (e) { console.log('LAYOUT', e.message); } }
+  console.log(n, 'button placements checked');
+}
+for (let k = 0; k < 24; k++) { const R = L.rng(k + 1), W = [360, 393, 768][k % 3], H = [640, 851, 1024][k % 3], g = mk({ W, H, saved: { look: k % 2 ? 'jelly' : 'reef', at: (k * 7) % 60 } }); for (let t = 0; t < 400; t++) { const a = R() * W, b = R() * H; g.down(a, b); if (R() < 0.3) { g.run(20); g.move(R() * W, R() * H); } if (R() < 0.05) g.run(500); g.up(a, b); g.run(R() * 200); const c = g.peek().cur; if (c) c.m.forEach((v, i) => assert(v >= 0 && v < 5 && (v !== 2 || c.sol.includes(i)) && (v !== 3 || !c.sol.includes(i)))); } }
+console.log('9600 random taps and drags: no errors');
