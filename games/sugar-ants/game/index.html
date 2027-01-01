@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>蚂蚁搬糖</title>
+<meta name="description" content="手机上能玩的解谜小游戏，中英双语。一幅方糖拼成的像素画，点一辆小车，车里的蚂蚁就去把同色的方糖一块块搬回来。位子只有五个，先点谁要想好，共 40 幅画。Sugar Ants is a colour puzzle: tap a cart and its ants carry home every sugar cube of that colour, in Chinese and English.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,viewport-fit=cover,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=ZCOOL+KuaiLe&display=swap">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#ffd9d0;color-scheme:light;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
+#msg{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:#8a3a55;font:700 18px/1.6 "PingFang SC","Noto Sans SC",sans-serif}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" role="application" aria-label="蚂蚁搬糖 / Sugar Ants"></canvas>
+<div id="safe"></div><p id="msg" role="status">蚂蚁正在排队</p>
+<script src="js/text.js"></script><script src="js/rules.js"></script><script src="js/levels.js"></script><script src="js/art.js"></script><script src="js/sound.js"></script><script src="js/app.js"></script><script src="js/main.js"></script>
+</body>
+</html>
