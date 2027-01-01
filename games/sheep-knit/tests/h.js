@@ -1,0 +1,10 @@
+// 在 node 里跑真的 app.js：画布用 @napi-rs/canvas。FONTS 字体文件夹，OUT 截图文件夹
+const fs=require('fs'),path=require('path'),{createCanvas,GlobalFonts}=require('@napi-rs/canvas'),F=process.env.FONTS||'.',OUT=process.env.OUT||'.';
+for(const[f,n]of[['LilitaOne-Regular.ttf','Lilita One'],['ZCOOLKuaiLe-Regular.ttf','ZCOOL KuaiLe']])if(fs.existsSync(path.join(F,f)))GlobalFonts.registerFromPath(path.join(F,f),n);
+const J=['../js/','../game/js/'].map(p=>path.join(__dirname,p)).find(p=>fs.existsSync(p+'app.js')),{App}=require(J+'app.js');exports.J=J;exports.createCanvas=createCanvas;
+exports.make=(w,h,d,lang='zh',saved=null,pad=[0,0])=>{const c=createCanvas(Math.round(w*d),Math.round(h*d)),snd={on:true,log:[],play(k){this.log.push(k)},wake(){}};let st=saved;
+ const app=App.create({ctx:c.getContext('2d'),mkCanvas:createCanvas,store:{get:()=>st,set:v=>st=JSON.parse(JSON.stringify(v))},sound:snd,buzz(){},lang,onLang(){},pickPhoto(){}});app.resize(w,h,d,pad);app.tick(1/60);
+ const o={app,snd,c,get store(){return st},run(s,f=30){for(let i=0;i<Math.ceil(s*f);i++)app.tick(1/f)},tap(id){const b=app.btns.filter(b=>b.id===id).pop();if(!b)throw new Error('no button '+id+' in '+app.btns.map(b=>b.id));o.at(b.x+b.w/2,b.y+b.h/2)},at(a,b){app.down(1,a,b);app.tick(1/60);app.up(1,a,b)},
+ drag(f,i,cell,rel=true){const b=app.btns.find(b=>b.id===f+i);if(!b)throw new Error('no sheep '+f+i);const s=[b.x+b.w/2,b.y+b.h/2],e=cell<0?[app.slotXY(0)[0],app.slotXY(0)[1]-10]:(q=>[q[0],q[1]+46])(app.cellXY(cell));app.down(1,...s);app.tick(1/60);app.move(1,(s[0]+e[0])/2,(s[1]+e[1])/2);app.tick(1/60);app.move(1,...e);app.tick(1/60);if(rel){app.up(1,...e);app.tick(1/60)}},
+ settle(){let k=0;while(app.U.jobs.length&&k++<400)app.tick(1/30);if(k>=400)throw new Error('jobs stuck')},copy(){const k=createCanvas(c.width,c.height);k.getContext('2d').drawImage(c,0,0);return k}};return o};
+exports.sheet=(cs,f)=>{const h=Math.max(...cs.map(c=>c.height)),w=cs.reduce((a,c)=>a+c.width+10,0),o=createCanvas(w,h),x=o.getContext('2d');let p=0;for(const c of cs){x.drawImage(c,p,0);p+=c.width+10}fs.writeFileSync(path.join(OUT,f+'.png'),o.toBuffer('image/png'))};
