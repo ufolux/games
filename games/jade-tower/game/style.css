@@ -12,3 +12,22 @@ header{display:flex;align-items:center;gap:13px;margin-bottom:14px}.back,.headto
 #win{position:absolute;inset:0;background:#0b251f9e;display:grid;place-items:center;backdrop-filter:blur(4px);z-index:5}#win[hidden]{display:none}.sheet{margin:16px;padding:24px;border:1px solid #d4b36d;border-radius:24px;background:linear-gradient(150deg,#386958,#1d4136);text-align:center;min-width:220px;box-shadow:0 24px 60px #0a2119}.medal{font-size:52px;color:#eacf8b}.sheet h2{font:700 32px Georgia,serif;margin:0 0 10px}.sheet p{color:#e4e9cf}.sheet button{display:block;border:0;border-radius:13px;width:100%;padding:12px;margin-top:8px;background:#e4c17b;color:#183c30;font-weight:800}.sheet .secondary{background:#254e3f;color:#f3d99c;border:1px solid #d4b36d80}
 footer{text-align:center;color:#b0cfc0;font-size:12px;line-height:1.5}footer p{margin:11px 0 0}footer p+p{letter-spacing:.12em;color:#83a99a;font-size:10px;margin-top:5px}
 @media(max-height:670px){#stage{height:clamp(300px,58dvh,410px)}main{padding-top:8px}header{margin-bottom:8px}footer p{margin-top:5px}.actions button{height:46px}.hud{padding:7px 10px}}
+
+/* Keep the action bar in thumb reach, including with browser chrome visible. */
+button,.back{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+button:active:not(:disabled),.back:active{transform:scale(.96)}
+.back,.headtools button{width:44px;height:44px}
+.level-select{gap:3px}.level-select button{width:40px;height:40px}
+.orbit button{height:44px;width:44px}
+.orbit{bottom:7px;gap:10px}
+#status{white-space:normal;text-align:center;max-width:94%;top:9px;padding:6px 12px}
+@media(max-width:600px){
+ main{padding-left:max(9px,env(safe-area-inset-left));padding-right:max(9px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top))}
+ header{gap:8px;margin-bottom:8px}.headtools{gap:5px}
+ .hud{gap:5px;padding:7px 6px}.hud strong{font-size:20px}
+ #stage{height:clamp(260px,calc(100svh - 203px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),620px)}
+ .actions button{height:54px}.actions button span{font-size:21px}
+ footer{padding:0 5px}footer p{margin-top:7px}
+}
+@media(max-width:360px){.eyebrow{font-size:8px;letter-spacing:.08em}h1{font-size:22px}.headtools button{width:44px}.hud strong{font-size:18px}.level-select button{width:34px}.hud{gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

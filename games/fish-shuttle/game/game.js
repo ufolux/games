@@ -3,8 +3,8 @@ const L=FishLogic,$=s=>document.querySelector(s);
 const colors=['#ffaaa0','#8ddc9f','#7bd5ef','#f5d16d','#b6a0ef','#f09ccf'], symbols=['●','◆','∿','★','✚','♥'];
 const names={zh:['珊瑚鱼','海草鱼','浪花鱼','太阳鱼','紫星鱼','粉心鱼'],en:['Coral','Kelp','Wave','Sunny','Lilac','Rosy']};
 const translations={
-zh:{home:'游戏',title:'鱼鱼环游',level:'关卡',progress:'已登船',loop:'环游队列',next:'下一班',dock:'候船码头',tip:'点按最上方的鱼群，它们会自动找船。',tap:'↑ 点按出发',undo:'撤销',hint:'提示',restart:'重开',levels:'关卡',rule:'同色鱼才能登船。满员开船，下一班接替。环游队列溢出就失败。',hinted:'试试发出高亮的鱼群。',noHint:'这条路线可能走不通了，试试撤销。',undone:'已撤销上一步。',win:'圆满启航！',winText:'所有小鱼都找到自己的船啦。',lose:'码头拥堵了',loseText:'环游路线装不下更多小鱼，换个发船顺序试试。',final:'全部关卡完成！',nextLevel:'下一关',again:'再试一次',close:'关闭',resume:'继续',select:'选择关卡',selectText:'完成当前关卡即可解锁下一关。',move:'发出',fish:'条',waiting:'等待',empty:'空',shuttle:'船',full:'满员离港'},
-en:{home:'Games',title:'Fish Shuttle',level:'LEVEL',progress:'Boarded',loop:'Loop capacity',next:'Next up',dock:'Departure docks',tip:'Tap the front school. They find their own shuttle.',tap:'↑ TAP TO SEND',undo:'Undo',hint:'Hint',restart:'Retry',levels:'Levels',rule:'Fish board their matching shuttle. Full shuttles leave, making room for the next. Don’t overflow the loop.',hinted:'Send the highlighted school.',noHint:'This route may be blocked. Try undoing a turn.',undone:'Last turn undone.',win:'Bon voyage!',winText:'Every little fish found a ride.',lose:'Lagoon jam!',loseText:'The loop has overflowed. Try a different dispatch order.',final:'All levels completed!',nextLevel:'Next level',again:'Try again',close:'Close',resume:'Resume',select:'Choose a level',selectText:'Complete the current level to unlock the next.',move:'Send',fish:'fish',waiting:'waiting',empty:'Empty',shuttle:'Shuttle',full:'Full shuttle departed'}
+zh:{home:'游戏',title:'鱼鱼环游',level:'关卡',progress:'已登船',loop:'环游队列',next:'下一班',dock:'候船码头',tip:'点按最上方的鱼群，它们会自动找船。',tap:'↑ 点按出发',undo:'撤销',hint:'提示',restart:'重开',levels:'关卡',rule:'同色鱼才能登船。满员开船，下一班接替。环游队列溢出就失败。',hinted:'试试发出高亮的鱼群。',noHint:'这条路线可能走不通了，试试撤销。',undone:'已撤销上一步。',win:'圆满启航！',winText:'所有小鱼都找到自己的船啦。',lose:'码头拥堵了',loseText:'环游路线装不下更多小鱼，换个发船顺序试试。',final:'全部关卡完成！',nextLevel:'下一关',again:'再试一次',close:'关闭',resume:'继续',select:'选择关卡',selectText:'完成当前关卡即可解锁下一关。',move:'发出',fish:'条',waiting:'等待',empty:'空',shuttle:'船',full:'满员离港',waitingNotice:'小鱼正在环游，等待同色船。',boardedNotice:'小鱼已顺利登船！'},
+en:{home:'Games',title:'Fish Shuttle',level:'LEVEL',progress:'Boarded',loop:'Loop capacity',next:'Next up',dock:'Departure docks',tip:'Tap the front school. They find their own shuttle.',tap:'↑ TAP TO SEND',undo:'Undo',hint:'Hint',restart:'Retry',levels:'Levels',rule:'Fish board their matching shuttle. Full shuttles leave, making room for the next. Don’t overflow the loop.',hinted:'Send the highlighted school.',noHint:'This route may be blocked. Try undoing a turn.',undone:'Last turn undone.',win:'Bon voyage!',winText:'Every little fish found a ride.',lose:'Lagoon jam!',loseText:'The loop has overflowed. Try a different dispatch order.',final:'All levels completed!',nextLevel:'Next level',again:'Try again',close:'Close',resume:'Resume',select:'Choose a level',selectText:'Complete the current level to unlock the next.',move:'Send',fish:'fish',waiting:'waiting',empty:'Empty',shuttle:'Shuttle',full:'Full shuttle departed',waitingNotice:'Fish are circling, waiting for a match.',boardedNotice:'Fish safely aboard!'}
 };
 const key='fish-shuttle-v1';
 let data;try{data=JSON.parse(localStorage.getItem(key))}catch(e){}
@@ -25,15 +25,32 @@ function bus(b,x){
  for(let i=0;i<b.seats;i++){const sx=x+(i%2?18:-18),sy=134+Math.floor(i/2)*26;seats+='<rect x="'+(sx-14)+'" y="'+(sy-12)+'" width="28" height="24" rx="7" fill="#133f50" stroke="'+c+'" stroke-opacity=".65"/>'+(i<b.filled?svgFish(b.c,sx,sy,.72):'<text x="'+sx+'" y="'+(sy+4)+'" text-anchor="middle" font-size="12" fill="'+c+'" opacity=".5">'+symbols[b.c]+'</text>')}
  return '<g><rect x="'+(left-3)+'" y="92" width="92" height="145" rx="28" fill="#082e3d" opacity=".48"/><rect x="'+left+'" y="86" width="86" height="145" rx="24" fill="'+c+'" stroke="#d4eee0" stroke-width="2"/><rect x="'+(left+5)+'" y="91" width="76" height="135" rx="20" fill="#285864" stroke="#143c4b" stroke-width="2"/><rect x="'+(left+10)+'" y="98" width="66" height="19" rx="8" fill="#447f8e" stroke="#9bd7d8" stroke-width="1.5"/><path d="M'+(left+15)+' 102h56" stroke="#b3e1df" opacity=".6" stroke-linecap="round"/>'+seats+'<rect x="'+(left+13)+'" y="209" width="60" height="14" rx="7" fill="'+c+'"/><text x="'+x+'" y="219" text-anchor="middle" font-size="11" font-weight="900" fill="#183d49">'+symbols[b.c]+' '+b.filled+'/'+b.seats+'</text><circle cx="'+(left+9)+'" cy="220" r="3" fill="#fff3c7"/><circle cx="'+(left+77)+'" cy="220" r="3" fill="#fff3c7"/></g>';
 }
-let animToken=0;
+let animToken=0, loopPhase=0, lastFrame=0, frameId=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function haptic(pattern){try{navigator.vibrate?.(pattern)}catch(e){}}
+function clearFlights(){document.querySelectorAll('.flight-fish').forEach(e=>e.remove())}
+function fishFlight(group,source,destination){
+ if(reduced.matches||!source||!destination||!Element.prototype.animate)return;
+ const scale=$('#lagoon').getBoundingClientRect().width/400;
+ for(let i=0;i<group.n;i++){
+  const node=document.createElement('div');node.className='flight-fish';node.innerHTML=fish(group.c);document.body.append(node);
+  const x=source.x+(i-(group.n-1)/2)*18,y=source.y,dx=destination.x+(i%2?9:-9)*scale,dy=destination.y+Math.floor(i/2)*13*scale;
+  const pos=(a,b,s=1)=>`translate3d(${a-14}px,${b-14}px,0) scale(${s})`;
+  const anim=node.animate([{transform:pos(x,y,.95),opacity:1},{transform:pos(x+(dx-x)*.35,y+(dy-y)*.5-13,1.15),opacity:1,offset:.5},{transform:pos(dx,dy,.65),opacity:0}],{duration:300+i*35,delay:i*22,easing:'cubic-bezier(.2,.65,.3,1)',fill:'both'});
+  anim.onfinish=anim.oncancel=()=>node.remove();
+ }
+}
+function lagoonPoint(x,y){const box=$('#lagoon').getBoundingClientRect();return {x:box.left+x*box.width/400,y:box.top+y*box.height/320}}
+
 function draw(){
  const arr=s.loop.flatMap(g=>Array(g.n).fill(g.c)), route='M200 278H109Q47 278 47 218V105Q47 44 109 44H291Q353 44 353 105V218Q353 278 291 278Z';
  const arrows=[[105,44,0],[200,44,0],[295,44,0],[353,110,90],[353,205,90],[290,278,180],[110,278,180],[47,205,270],[47,110,270]].map(([x,y,r])=>'<g transform="translate('+x+' '+y+') rotate('+r+')" opacity=".54"><path d="m-7-4 5 4-5 4m6-8 5 4-5 4" fill="none" stroke="#e0eed2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>').join('');
  let bubbles='';for(let i=0;i<22;i++){const x=(i*53+12)%390+5,y=(i*83+22)%300+10;bubbles+='<circle cx="'+x+'" cy="'+y+'" r="'+(2+i%4)+'" fill="none" stroke="#b7e9da" opacity=".15"/>'}
  $('#lagoon').innerHTML='<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#3b9ba0"/><stop offset="1" stop-color="#236d7c"/></linearGradient><linearGradient id="island" x2="0" y2="1"><stop stop-color="#d8e5b6"/><stop offset="1" stop-color="#87bfa4"/></linearGradient></defs><rect width="400" height="320" fill="url(#water)"/>'+bubbles+'<path d="'+route+'" stroke="#133d4d" stroke-width="48" fill="none" stroke-linejoin="round" opacity=".4"/><path d="'+route+'" stroke="#8bc7bd" stroke-width="46" fill="none" stroke-linejoin="round"/><path id="route" d="'+route+'" stroke="#297b88" stroke-width="38" fill="none" stroke-linejoin="round"/><path d="'+route+'" stroke="#a6d7cc" stroke-width="1" stroke-dasharray="4 5" opacity=".35" fill="none"/>'+arrows+'<rect x="83" y="76" width="234" height="166" rx="34" fill="url(#island)" stroke="#dbedd0" stroke-width="2"/><path d="M200 84v148" stroke="#649b94" stroke-width="2" stroke-dasharray="5 6"/>'+bus(s.berth[0],148)+bus(s.berth[1],252)+reeds(20,45)+reeds(380,290,-1)+reeds(19,292)+reeds(383,43,-1)+'<path d="M182 306V291M200 306V291M218 306V291" stroke="#f6e2a6" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><g id="swimmers">'+arr.map((c,i)=>'<g class="swim" data-i="'+i+'">'+svgFish(c,0,0,.86)+'</g>').join('')+'</g>';
- const path=$('#route'), length=path.getTotalLength(), fishNodes=[...document.querySelectorAll('.swim')], token=++animToken, start=performance.now();
- function frame(now){if(token!==animToken)return;for(let i=0;i<fishNodes.length;i++){const d=((now-start)*.063+length*.17+i*length/Math.max(fishNodes.length,9))%length,p=path.getPointAtLength(d),q=path.getPointAtLength((d+1)%length);fishNodes[i].setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+')')}if(fishNodes.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)}
- frame(start);
+ const path=$('#route'), length=path.getTotalLength(), fishNodes=[...document.querySelectorAll('.swim')], token=++animToken;
+ cancelAnimationFrame(frameId);lastFrame=performance.now();
+ function frame(now){if(token!==animToken)return;loopPhase=(loopPhase+Math.min(40,Math.max(0,now-lastFrame))*.075)%length;lastFrame=now;for(let i=0;i<fishNodes.length;i++){const d=(loopPhase+length*.17+i*length/Math.max(fishNodes.length,9))%length,p=path.getPointAtLength(d),q=path.getPointAtLength((d+1)%length);fishNodes[i].setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+')')}if(fishNodes.length&&!reduced.matches)frameId=requestAnimationFrame(frame)}
+ frame(lastFrame);
 }
 function render(){
  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=tr('title');$('#lang').textContent=lang==='zh'?'EN':'中文';
@@ -54,11 +71,31 @@ function show(mode){
  else{const win=mode==='win';$('#modalArt').textContent=win?'✦ 🐟 ✦':'⚓';$('#modalTitle').textContent=win?(s.level===L.total?tr('final'):tr('win')):tr('lose');$('#modalText').textContent=tr(win?'winText':'loseText');$('#close').textContent=tr('resume');$('#primary').textContent=win&&s.level<L.total?tr('nextLevel'):tr('again')}
  if(!modal.open)modal.showModal();
 }
-function start(level){s=L.make(level);history=[];highlighted=-1;notice='';if($('#modal').open)$('#modal').close();render()}
-function dispatch(i){if(s.status!=='play'||!s.queues[i]?.length)return;history.push(L.clone(s));const departed=s.departed;s=L.move(s,i);highlighted=-1;notice=s.departed>departed?tr('full'):'';if(s.status==='win')unlocked=Math.max(unlocked,Math.min(L.total,s.level+1));render();if(s.status!=='play')show(s.status)}
-$('#queues').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b)dispatch(Number(b.dataset.col))});
+function start(level){clearFlights();loopPhase=0;s=L.make(level);history=[];highlighted=-1;notice='';if($('#modal').open)$('#modal').close();render()}
+function dispatch(i,button){
+ if(s.status!=='play'||!s.queues[i]?.length)return;
+ const group=s.queues[i][0], box=button?.getBoundingClientRect(), source=box&&{x:box.left+box.width/2,y:box.top+box.height/2};
+ const prior=s, berth=prior.berth.findIndex(b=>b?.c===group.c), boarded=prior.boarded, departed=prior.departed;
+ history.push(L.clone(s));s=L.move(s,i);highlighted=-1;
+ const didBoard=s.boarded>boarded, didDepart=s.departed>departed;
+ notice=tr(didDepart?'full':didBoard?'boardedNotice':'waitingNotice');
+ if(s.status==='win')unlocked=Math.max(unlocked,Math.min(L.total,s.level+1));
+ render();
+ const destination=berth>=0?lagoonPoint(berth===0?148:252,145):lagoonPoint(200,275);
+ if(s.status==='play')fishFlight(group,source,destination);
+ if(didBoard){const p=$('#progress');p.classList.remove('new-boarded');p.classList.add('new-boarded')}
+ if(button)haptic(s.status==='lose'?[22,32,22]:didDepart?[10,25,15]:didBoard?10:5);
+ if(s.status!=='play')show(s.status);
+}
+// A press may turn into a drag or a system-cancelled gesture. Commit only a tap.
+const dock=$('#queues');let press=null, suppressClick=false;
+dock.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-col]');if(!b||b.disabled||!e.isPrimary||e.button!==0)return;press={id:e.pointerId,b,x:e.clientX,y:e.clientY,moved:false};suppressClick=false;b.classList.add('pressed');b.setPointerCapture?.(e.pointerId)});
+dock.addEventListener('pointermove',e=>{if(press?.id!==e.pointerId)return;if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>12){press.moved=true;press.b.classList.remove('pressed')}});
+function release(e,cancel=false){if(press?.id!==e.pointerId)return;const r=press.b.getBoundingClientRect();suppressClick=cancel||press.moved||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;press.b.classList.remove('pressed');press=null}
+dock.addEventListener('pointerup',e=>release(e));dock.addEventListener('pointercancel',e=>release(e,true));dock.addEventListener('lostpointercapture',e=>release(e,true));
+dock.addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;if(suppressClick&&e.detail!==0){suppressClick=false;return}suppressClick=false;dispatch(Number(b.dataset.col),b)});
 $('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';notice='';render();if($('#modal').open)show(dialogMode)};
-$('#undo').onclick=()=>{if(!history.length)return;s=history.pop();highlighted=-1;notice=tr('undone');if($('#modal').open)$('#modal').close();render()};
+$('#undo').onclick=()=>{if(!history.length)return;clearFlights();s=history.pop();highlighted=-1;notice=tr('undone');if($('#modal').open)$('#modal').close();render()};
 $('#hint').onclick=()=>{const solution=L.solve(s);highlighted=solution?.[0]??-1;notice=tr(highlighted<0?'noHint':'hinted');render()};
 $('#restart').onclick=()=>start(s.level);$('#levels').onclick=()=>show('levels');$('#close').onclick=()=>$('#modal').close();$('#primary').onclick=()=>start(dialogMode==='win'&&s.level<L.total?s.level+1:s.level);
 $('#levelGrid').onclick=e=>{if(e.target.dataset.level)start(Number(e.target.dataset.level))};

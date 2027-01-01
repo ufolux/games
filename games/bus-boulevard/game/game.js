@@ -23,16 +23,31 @@ function make(n){
  return {level,size,cars,queue,parking:[],total:num,departed:0,undo:3,hint:3,ended:null};
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({lang,unlocked,level,stars,state:s}))}catch{}}
-function start(n,restore=false){level=n;history=[];s=restore&&saved.state?.level===n&&!saved.state.ended?saved.state:make(n);draw();persist()}
+function start(n,restore=false){document.querySelectorAll('.drive-ghost').forEach(el=>el.remove());level=n;history=[];s=restore&&saved.state?.level===n&&!saved.state.ended?saved.state:make(n);draw();persist()}
 function loadPassengers(){let before=s.departed;while(s.queue.length){const i=s.parking.findIndex(c=>c.color===s.queue[0]&&c.loaded<c.seats);if(i<0)break;const b=s.parking[i];b.loaded++;s.queue.shift();if(b.loaded===b.seats){s.parking.splice(i,1);s.departed++}}return s.departed>before}
 function notify(k){const m=$('message');m.textContent=t(k);m.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>m.classList.remove('on'),1300)}
+// Animate a detached visual copy so the board updates instantly and accepts the next tap.
+function drive(el,car){
+ const sprite=el?.querySelector('.bus');if(!sprite||typeof sprite.animate!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=sprite.getBoundingClientRect(),grid=$('grid').getBoundingClientRect(),[dx,dy]=DIR[car.dir];
+ const ghost=sprite.cloneNode(true);ghost.classList.add('drive-ghost');ghost.style.transform='none';
+ // Keep the bus's original orientation while moving towards its exit.
+ const raw=r;
+ const dist=dx>0?grid.right-raw.left:dx<0?raw.right-grid.left:dy>0?grid.bottom-raw.top:raw.bottom-grid.top;
+ const width=sprite.offsetWidth,height=sprite.offsetHeight;
+ ghost.style.left=(r.left+r.width/2-width/2)+'px';ghost.style.top=(r.top+r.height/2-height/2)+'px';ghost.style.width=width+'px';ghost.style.height=height+'px';
+ document.body.append(ghost);
+ ghost.animate([{transform:'rotate('+car.dir*90+'deg)',opacity:1},{transform:'translate('+dx*Math.min(dist,160)+'px,'+dy*Math.min(dist,160)+'px) rotate('+car.dir*90+'deg)',opacity:0}],{duration:235,easing:'cubic-bezier(.2,.55,.55,1)'}).finished.then(()=>ghost.remove(),()=>ghost.remove());
+}
+function flash(el,color){if(!el||typeof el.animate!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ el.animate([{boxShadow:'inset 0 0 0 3px '+color},{boxShadow:'inset 0 0 0 0 transparent'}],{duration:320,easing:'ease-out'});}
 function pick(id){if(s.ended)return;const car=s.cars.find(c=>c.id===id);if(!car)return;
- if(!free(car,s.cars,s.size)){const el=$('grid').querySelector('[data-id="'+id+'"]');el.classList.add('blocked');setTimeout(()=>el.classList.remove('blocked'),300);notify('blocked');return}
- if(s.parking.length>=CAP)return;history.push(copy(s));s.cars=s.cars.filter(c=>c.id!==id);s.parking.push({...car,loaded:0});
+ if(!free(car,s.cars,s.size)){const el=$('grid').querySelector('[data-id="'+id+'"]');el.classList.remove('blocked');void el.offsetWidth;el.classList.add('blocked');setTimeout(()=>el.classList.remove('blocked'),300);notify('blocked');return}
+ if(s.parking.length>=CAP)return;drive($('grid').querySelector('[data-id="'+id+'"]'),car);history.push(copy(s));s.cars=s.cars.filter(c=>c.id!==id);s.parking.push({...car,loaded:0});
  const sent=loadPassengers();notify(sent?'sent':'parked');
  if(!s.cars.length&&!s.queue.length){s.ended='win';stars[level]=Math.max(stars[level]||0,s.hint===3&&s.undo===3?3:s.undo>0?2:1);unlocked=Math.min(MAX,Math.max(unlocked,level+1))}
  else if(s.parking.length>=CAP||!s.cars.length)s.ended='lose';
- draw();persist();if(s.ended)end();
+ draw();flash(sent?$('queue'):$('parking'),sent?'#b6edb0':'#b9e3f4');persist();if(s.ended)end();
 }
 function bus(c,park=false){return '<span class="bus" style="--c:'+COLORS[c.color]+';--angle:'+(park?0:c.dir*90)+'deg"><span class="arrow">'+(park?c.loaded+'/'+c.seats:'➜')+'</span><span class="light"></span></span>'}
 function draw(){document.documentElement.lang=lang==='zh'?'zh-CN':'en';$('lang').textContent=lang==='zh'?'EN':'中文';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -43,7 +58,7 @@ function draw(){document.documentElement.lang=lang==='zh'?'zh-CN':'en';$('lang')
  $('undoCount').textContent=s.undo;$('hintCount').textContent=s.hint;$('undo').disabled=!history.length||!s.undo||!!s.ended;$('hint').disabled=!s.hint||!!s.ended;}
 function modal(html){$('dialogBody').innerHTML=html;if(!$('dialog').open)$('dialog').showModal()}
 function close(){$('dialog').close()}
-function undo(){if(!history.length||!s.undo)return;const old=history.pop(),u=s.undo-1,h=s.hint;s=old;s.undo=u;s.hint=h;close();draw();persist();notify('undone')}
+function undo(){if(!history.length||!s.undo)return;document.querySelectorAll('.drive-ghost').forEach(el=>el.remove());const old=history.pop(),u=s.undo-1,h=s.hint;s=old;s.undo=u;s.hint=h;close();draw();persist();notify('undone')}
 function end(){modal('<h2>'+t(s.ended==='win'?'win':'lose')+'</h2>'+(s.ended==='win'?'<div class="stars">'+('★'.repeat(stars[level]))+('☆'.repeat(3-stars[level]))+'</div><p>'+t('done')+'</p>':'<p>'+t('lost')+'</p>')+(s.ended==='win'&&level<MAX?'<button class="primary" id="next">'+t('next')+'</button>':'')+'<button id="again">'+t('again')+'</button>'+(s.ended==='lose'&&history.length&&s.undo?'<button id="rescue">'+t('undo')+'</button>':''));$('again').onclick=()=>{close();start(level)};if($('next'))$('next').onclick=()=>{close();start(level+1)};if($('rescue'))$('rescue').onclick=undo}
 $('lang').onclick=()=>{lang=lang==='en'?'zh':'en';draw();persist()};
 $('undo').onclick=undo;$('hint').onclick=()=>{if(!s.hint||s.ended)return;const candidates=s.cars.filter(c=>free(c,s.cars,s.size));const next=candidates.find(c=>c.color===s.queue[0])||candidates[0];if(next){s.hint--;draw();persist();const e=$('grid').querySelector('[data-id="'+next.id+'"]');e.classList.add('hinted');setTimeout(()=>e.classList.remove('hinted'),2200)}};

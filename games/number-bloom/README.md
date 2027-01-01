@@ -9,3 +9,5 @@ No runtime dependencies, no external assets. Serve the repo with a static web se
 Tests:
 - `node games/number-bloom/tests/engine.test.js` tests adjacency, merging, gravity, tools, goals, and sampled levels.
 - `python games/number-bloom/tests/browser.py` tests interaction, persistence, bilingual switching and responsive layout in Chromium.
+
+- `python games/number-bloom/tests/touch.py` checks four phone viewports, pointer-down group preview, cancelled gestures, rapid consecutive merges, and persistence with full animations.
