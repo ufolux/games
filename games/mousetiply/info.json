@@ -1,0 +1,12 @@
+{
+  "order": 22,
+  "name": {
+    "zh": "数一鼠二",
+    "en": "Mousetiply"
+  },
+  "about": {
+    "zh": "小老鼠叠成三角，围住一块奶酪的三个数乘起来，要等于奶酪上的数。60 关，还有每日一题和无尽模式。",
+    "en": "Number the mice so every three around a cheese multiply to match it. 60 levels, a daily puzzle and endless mode."
+  },
+  "color": "#3d8a84"
+}
