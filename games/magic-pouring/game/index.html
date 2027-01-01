@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Magic Pouring</title>
+<meta name="description" content="A colour pouring puzzle game for the phone. Bottles full of layered coloured liquid stand on wooden shelves in a tiled niche around one tall glass tube. The player pours top colours between bottles to dig out the magic colour and fill the tube. Has 40 levels, undo, hints and an endless mode. Similar to water sort or liquid sort puzzles. Interface in English and Chinese.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="board" aria-hidden="true"></canvas>
+  <div id="spots"></div>
+</main>
+<header>
+  <button id="openLevels" class="round" data-label="levels" aria-label="选关"><svg viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg></button>
+  <div><h1>Magic Pouring</h1><p id="where"></p></div>
+  <button id="openSettings" class="round" data-label="settings" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+</header>
+<p id="tip" role="status"></p>
+<footer>
+  <button id="undo"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg><span data-t="undo">撤销</span></button>
+  <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span data-t="hint">提示</span></button>
+  <button id="again"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v4.5h-4.5"/></svg><span data-t="again">重来</span></button>
+</footer>
+
+<dialog id="won" aria-labelledby="wonTitle">
+  <h2 id="wonTitle"></h2>
+  <p id="wonText"></p>
+  <button id="next" class="big" data-t="next">下一关</button>
+  <button id="replay" class="plain" data-t="replay">再玩一次</button>
+</dialog>
+<dialog id="stuck" aria-labelledby="stuckTitle">
+  <h2 id="stuckTitle" data-t="stuckTitle">倒不动了</h2>
+  <p data-t="stuckText">没有能倒的瓶子了。退回几步，换个顺序试试。</p>
+  <button id="stuckUndo" class="big" data-t="stuckUndo">退回一步</button>
+  <button id="stuckAgain" class="plain" data-t="stuckAgain">这关重来</button>
+</dialog>
+<dialog id="levels" aria-labelledby="levelsTitle">
+  <h2 id="levelsTitle" data-t="levels">选关</h2>
+  <p data-t="levelsText">试玩版里 40 关全部开放，玩完后还有无尽关。</p>
+  <div id="grid"></div>
+  <button class="plain" data-close data-t="close">关闭</button>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle" data-t="settings">设置</h2>
+  <div class="row"><span id="langName" data-t="language">语言</span><div id="langs" role="group" aria-labelledby="langName"></div></div>
+  <label><span data-t="sound">声音</span> <input type="checkbox" id="sound" role="switch"></label>
+  <label><span data-t="signs">给每种颜色加符号</span> <input type="checkbox" id="signs" role="switch"></label>
+  <h3 data-t="how">怎么玩</h3>
+  <ul>
+    <li data-t="how1">点一个瓶子，再点要倒进去的瓶子。</li>
+    <li data-t="how2">只能倒进空瓶，或者最上面颜色相同、还有空位的瓶子。</li>
+    <li data-t="how3">中间的长管只收一种颜色。把这种颜色全部灌进去就过关。</li>
+  </ul>
+  <button class="plain" data-close data-t="close">关闭</button>
+</dialog>
+<script src="lang.js"></script>
+<script src="logic.js"></script>
+<script src="levels.js"></script>
+<script src="glass.js"></script>
+<script src="sound.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

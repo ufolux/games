@@ -1,1 +1,47 @@
 # games
+
+八款网页小游戏，中英双语，手机和电脑都能玩：https://skyfly.xyz/games/
+
+| 游戏 | 玩法 | 源码 |
+| --- | --- | --- |
+| [Magic Pouring](https://skyfly.xyz/games/magic-pouring/) | 倒彩色液体，挖出魔法色，灌满高管。40 关加无尽模式。 | [`games/magic-pouring`](games/magic-pouring) |
+| [龟背大炮 / Turtle Cannon](https://skyfly.xyz/games/turtle-cannon/) | 两只石龟驮着宝塔隔山开炮，炮弹穿门变一大片。30 关。 | [`games/turtle-cannon`](games/turtle-cannon) |
+| [百万鸭军 / Duck Tide](https://skyfly.xyz/games/duck-tide/) | 发射小黄鸭，穿过倍增门，把螃蟹潮冲回去。20 关。 | [`games/duck-tide`](games/duck-tide) |
+| [河豚占座 / Puffer Patch](https://skyfly.xyz/games/puffer-patch/) | 每行、每列、每种颜色坐一只河豚，谁也不挨着谁。60 关。 | [`games/puffer-patch`](games/puffer-patch) |
+| [排队上月球 / Moon Queue](https://skyfly.xyz/games/moon-queue/) | 经营火箭站：排队、买票、穿宇航服，坐满就发射。三座站。 | [`games/moon-queue`](games/moon-queue) |
+| [牵红线 / Tangled Fates](https://skyfly.xyz/games/tangled-fates/) | 解开缠成一团的线，让一对对小动物团圆。40 关。 | [`games/tangled-fates`](games/tangled-fates) |
+| [小獭修理铺 / Otter Fix](https://skyfly.xyz/games/otter-fix/) | 拆开旧物，擦干净，修电路，再上色贴贴纸。六件物品，3D 画面。 | [`games/otter-fix`](games/otter-fix) |
+| [长狗出门 / Long Dogs Out](https://skyfly.xyz/games/long-dogs-out/) | 点一只腊肠狗，它就朝头的方向跑出去，别撞上别的狗。60 关加无尽模式。 | [`games/long-dogs-out`](games/long-dogs-out) |
+
+## 目录
+
+- `games/<名字>/game/`：游戏本体，纯 HTML、CSS 和 JavaScript，不用编译。
+- `games/<名字>/tests/`、`tools/`：测试脚本和出题工具，不会发布到网站。
+- `home/`：合集首页。
+- `scripts/build-site.sh`：把首页和各个 `game/` 拼成 `_site/`。
+
+## 本地打开
+
+```sh
+sh scripts/build-site.sh
+python3 -m http.server -d _site 8000
+```
+
+然后打开 http://localhost:8000/ 。
+
+## 上线
+
+推到 `main` 后，GitHub Actions 会自动把 `_site/` 发布到 GitHub Pages。
+
+## 测试
+
+```sh
+npm install --no-save @napi-rs/canvas jsdom gl
+node games/long-dogs-out/tests/play.js 0 10
+```
+
+每款游戏的测试说明在各自的 README 里。可选环境变量：`FONTS` 是字体所在文件夹，`OUT` 是截图输出文件夹。用到 `gl` 的测试要在有显示环境的机器上跑，或者用 `xvfb-run -a`。
+
+## 第三方
+
+`games/otter-fix/game/lib/` 是 three.js 0.162，MIT 许可，许可文本在同一个文件夹里。字体从 Google Fonts 加载。

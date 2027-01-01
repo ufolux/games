@@ -1,0 +1,5 @@
+import {openGame} from './shot.mjs';
+const [,,out,idx,lang,built,lv,W,H,wait]=process.argv;const units=['suit2','ticket2','health2','vend','seat2','suit3','cafe','health3','gate2','ticket3','seat3',...(idx==1?['ticket4']:[]),'dome'];
+const st=[null,null,null];for(let i=0;i<=idx;i++)st[i]={coins:5e3*40**i,have:units.slice(0,i<idx?99:+built),up:Object.fromEntries(['walk','serve','bus','seats','fare','turn','want','price','vip'].map(k=>[k,Math.min(+lv,k==='seats'?9:15)])),stat:{launch:3,pax:30,vip:2},task:2,rate:3000,at:Date.now()};
+const g=await openGame({W:+(W||390),H:+(H||844),lang:lang==='zh'?'zh-CN':'en-US',saved:{v:1,cur:+idx,open:+idx+1,gems:33,crew:{ticket:1},st,hint:3,sound:true,lang:null}});
+await g.p.waitForTimeout(500);await g.p.click('#bStart');await g.p.waitForTimeout(+(wait||5000));if(await g.p.$('[data-a=close]'))await g.p.click('[data-a=close]').catch(()=>{});await g.p.screenshot({path:`${out}/late-${idx}-${lang}-${W||390}.png`});console.log(idx,g.errors);await g.close();
