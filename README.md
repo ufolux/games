@@ -4,6 +4,14 @@
 
 | 游戏 | 玩法 | 源码 |
 | --- | --- | --- |
+| [巴士出库 / Bus Boulevard](https://skyfly.xyz/games/bus-boulevard/) | 避开拥堵，调度彩色巴士，接走所有乘客。30 关，四个上客车位。 | [`games/bus-boulevard`](games/bus-boulevard) |
+| [玉环叠塔 / Jade Tower](https://skyfly.xyz/games/jade-tower/) | 旋转金色环塔，寻找相同的露顶玉牌，让整座塔在碎片飞舞中逐层消失。24 关。 | [`games/jade-tower`](games/jade-tower) |
+| [一笔成金 / Golden Stroke](https://skyfly.xyz/games/golden-stroke/) | 沿木刻纹路一笔画到底，每条边只走一次。12 款精巧图案，支持拖动、撤销与提示。 | [`games/golden-stroke`](games/golden-stroke) |
+| [寻字小径 / Letter Trails](https://skyfly.xyz/games/letter-trails/) | 沿着数字线索在方格里寻路，串起隐藏的文字。独立中英文谜题，轻松练习逻辑。 | [`games/letter-trails`](games/letter-trails) |
+| [花串物语 / Petal Strings](https://skyfly.xyz/games/petal-strings/) | 在花房里整理缤纷花朵，把它们编成同色花串。30关，巧用有限花篮，解锁新花色。 | [`games/petal-strings`](games/petal-strings) |
+| [数字花园 / Number Bloom](https://skyfly.xyz/games/number-bloom/) | 点击相邻同值数字，将它们合并成更大的数字。挑战关卡目标，或在无尽模式刷新纪录。 | [`games/number-bloom`](games/number-bloom) |
+| [鱼鱼环游 / Fish Shuttle](https://skyfly.xyz/games/fish-shuttle/) | 派出彩色鱼群登上同色小船，小船满员离港，别让环游水道堵塞。30关益智挑战。 | [`games/fish-shuttle`](games/fish-shuttle) |
+| [房间收纳 / Cozy Sort](https://skyfly.xyz/games/cozy-sort/) | 从杂乱房间找出订单物品，别装满七格临时收纳盒。30 关。 | [`games/cozy-sort`](games/cozy-sort) |
 | [Magic Pouring](https://skyfly.xyz/games/magic-pouring/) | 倒彩色液体，挖出魔法色，灌满高管。40 关加无尽模式。 | [`games/magic-pouring`](games/magic-pouring) |
 | [龟背大炮 / Turtle Cannon](https://skyfly.xyz/games/turtle-cannon/) | 两只石龟驮着宝塔隔山开炮，炮弹穿门变一大片。30 关。 | [`games/turtle-cannon`](games/turtle-cannon) |
 | [百万鸭军 / Duck Tide](https://skyfly.xyz/games/duck-tide/) | 发射小黄鸭，穿过倍增门，把螃蟹潮冲回去。20 关。 | [`games/duck-tide`](games/duck-tide) |

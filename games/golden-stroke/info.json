@@ -1,0 +1,6 @@
+{
+  "order": 18,
+  "name": {"zh": "一笔成金", "en": "Golden Stroke"},
+  "about": {"zh": "沿木刻纹路一笔画到底，每条边只走一次。12 款精巧图案，支持拖动、撤销与提示。", "en": "Trace every engraved groove exactly once. Twelve woodcraft patterns with drag gestures, undo, and hints."},
+  "color": "#be8c52"
+}

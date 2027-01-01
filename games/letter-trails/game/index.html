@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9eee6"><title>Letter Trails · 寻字小径</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#24443b;--muted:#61766b;--paper:#f8f7f0;--leaf:#39786a;--line:#cdd7c9;--amber:#eac297}
+body{margin:0;background:#e9eee6;color:var(--ink);font:500 14px/1.5 system-ui,-apple-system,Arial,sans-serif;background-image:radial-gradient(ellipse at 30% 10%,#f9f5e6 0,transparent 60%);min-height:100dvh}
+button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #d4964b;outline-offset:3px}
+main{max-width:980px;margin:auto;padding:24px 20px 38px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.03em;font-size:15px}.logo{display:grid;place-items:center;width:32px;height:32px;background:var(--leaf);color:white;border-radius:10px;font-size:21px}
+.lang{display:flex;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--paper)}.lang button{border:0;background:transparent;padding:6px 14px;font-size:12px}.lang .on{background:var(--ink);color:white}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 22px}h1{font-family:Georgia,serif;font-size:clamp(33px,5.2vw,60px);letter-spacing:-.045em;line-height:1;margin:4px 0 10px} p{margin:0;color:var(--muted)}
+.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:800;color:#6b8c77}
+.level-select{display:flex;align-items:center;gap:6px;flex-shrink:0}.level-select button,.level-select select{border:1px solid var(--line);background:var(--paper);border-radius:12px;height:39px;padding:0 12px}.level-select button:disabled{opacity:.35;cursor:default}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:18px;align-items:start}.card{border:1px solid #d6ded2;background:var(--paper);border-radius:25px;padding:22px;box-shadow:0 8px 28px #2c4d3510}
+.board-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.board-title b{font-size:16px}.pill{background:#e4eee4;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;color:#386753}
+.grid{display:grid;gap:5px;position:relative;isolation:isolate;max-width:510px;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.cell,.clue,.corner{display:grid;place-items:center;min-width:0;aspect-ratio:1;position:relative}.clue{font-size:clamp(15px,2.5vw,23px);font-weight:800;color:#7a8578;background:#e9ebe0;border-radius:10px;align-self:stretch}.clue small{font-size:9px;position:absolute;right:5px;bottom:2px;color:#687b70;font-weight:700}.clue.done{background:#dcebdc;color:var(--leaf)}.clue.over{background:#f4d0bb;color:#9c422e}.corner{color:#829283;font-size:17px}.cell{background:#fffdf6;border:1px solid #c7d3c4;border-radius:12px;padding:0;color:#324d41;font-size:clamp(16px,3.9vw,30px);font-weight:750;line-height:1;transition:background .12s,transform .12s;user-select:none;-webkit-tap-highlight-color:transparent}@media(hover:hover){.cell:not(.selected):hover{background:#eff3e7}}.cell.selected{background:#4c8273;border-color:#4c8273;color:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff30}.cell.tip{box-shadow:inset 0 0 0 3px #efbd83}.cell.given:not(.selected){background:#edf2da;border:2px solid #94aa77}.cell.given:after{content:"◆";position:absolute;right:4px;top:3px;font-size:9px;color:#87945f}.cell.end:not(.selected){border:2px solid #b28d5b;background:#fbefd9}.cell .tag{position:absolute;top:3px;left:4px;font-size:9px;font-weight:900;background:#edc58d;border-radius:3px;padding:3px 4px;color:#614e35}.cell.crossed{color:#9da99d;background:#ebeee6;border-color:#d8ded4;box-shadow:none}.cell.crossed:after{content:"×";font-size:35px;color:#bd7666;position:absolute;inset:0;display:grid;place-items:center;opacity:.76}.cell.selected:before{content:"";pointer-events:none;position:absolute;z-index:-1;background:#4c8273;width:100%;height:100%;border-radius:9px}.cell.join-r:before{width:calc(100% + 7px);left:0}.cell.join-d:before{height:calc(100% + 7px);top:0}.cell.join-l:before{width:calc(100% + 7px);right:0}.cell.join-u:before{height:calc(100% + 7px);bottom:0}
+.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:13px 0 0}.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.lg.path{background:var(--leaf)}.lg.fixed{background:#d6e1ad;border:1px solid #94aa77}.lg.cross{background:#e2a391}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.controls button{flex:1;border:1px solid #cdd7c9;background:#fefcf5;border-radius:12px;padding:10px;font-weight:750;min-width:90px}.controls .on{background:#326b5e;color:white;border-color:#326b5e}.controls .primary{color:white;background:#234b3f;border:0;flex:1.3}.controls button:disabled{opacity:.45;cursor:default}
+.side{display:grid;gap:18px}.side h2{font-size:18px;line-height:1.2;margin:0 0 12px}.message{border:1px dashed #bacdb7;border-radius:14px;background:#eff3e9;padding:16px;min-height:90px;word-break:break-word}.message #letters{font:700 21px/1.8 system-ui;letter-spacing:.085em;display:block;color:#315f50}.message #letters:empty:before{content:'· · ·';color:#84988a}.message .sub{font-size:11px;color:#6f8779}.status{margin:13px 0 0;min-height:42px;font-size:13px;color:var(--muted)}.status.error{color:#a84935}.status.win{color:#2b794c;font-weight:750}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:13px}.steps li{display:flex;gap:10px;color:var(--muted);font-size:13px}.steps span{flex-shrink:0;background:#e4ecdf;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;color:#52705e;font-weight:800}
+.progress{display:flex;gap:5px;margin-top:16px}.progress span{height:5px;background:#dde5d9;flex:1;border-radius:5px}.progress span.solved{background:#5d9279}.progress span.current{background:#d6ad77}.footnote{font-size:11px;text-align:center;color:#76867d;margin-top:22px}
+@media(max-width:700px){main{padding:16px 12px 23px}.top{margin-bottom:19px}header{margin-bottom:16px;align-items:center}.layout{grid-template-columns:1fr;gap:12px}.card{padding:14px;border-radius:20px}.side{gap:12px}.level-select button,.level-select select{padding:0 8px;height:34px}.board-title{margin-bottom:10px}.grid{gap:4px;max-width:460px}.cell,.clue{border-radius:8px}.cell{font-size:clamp(19px,5vw,30px)}.cell .tag{font-size:8px;padding:2px 3px}.controls{margin-top:12px}.controls button{padding:9px 6px;min-width:65px;font-size:12px}.legend{margin-top:9px;gap:8px}.side .card{padding:16px}.clue small{font-size:9px}.message{min-height:70px;padding:10px}.status{min-height:22px}}
+@media(max-width:360px){header{align-items:start;flex-direction:column;gap:7px}.level-select{align-self:flex-end}.controls button{min-width:60px}}
+
+/* Stable touch targets and fast, readable feedback. */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled){filter:brightness(.94)}
+.cell{transition:background .10s,color .10s,border-color .10s}
+.cell.tip{box-shadow:inset 0 0 0 3px #efbd83,0 0 0 1px #efbd83;z-index:2}
+.cell.ready:not(.crossed){border-color:#83ad8e}
+.cell.reject{animation:reject .18s ease-out}
+@keyframes reject{50%{box-shadow:inset 0 0 0 3px #cc826e}}
+.grid.dragging .cell{cursor:grabbing}
+.grid.dragging .cell.ready{border-color:#83ad8e}
+.grid.completed .cell.selected{animation:celebrate .34s ease-out}
+@keyframes celebrate{50%{background:#6aab87;box-shadow:inset 0 0 0 3px #ead2a4}}
+.trail-preview{display:none}
+@media(max-width:700px){
+  main{padding:calc(9px + env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+  .top{margin-bottom:8px}.logo{width:29px;height:29px}.lang button{min-height:44px}
+  header{margin-bottom:10px;gap:5px}header h1{font-size:clamp(23px,7vw,36px);margin:2px 0 3px}header p{font-size:12px}.eyebrow{font-size:9px}
+  .level-select{gap:3px}.level-select button,.level-select select{height:44px;padding:0 6px}.level-select button{min-width:38px}
+  .card{padding:10px}.board-title{margin-bottom:7px}
+  .grid{gap:3px;max-width:min(100%,calc(100dvh - 275px));min-width:min(100%,250px)}
+  .cell,.clue{border-radius:7px}.cell .tag{top:2px;left:2px}.clue small{right:3px}
+  .cell.join-r:before,.cell.join-l:before{width:calc(100% + 5px)}
+  .cell.join-u:before,.cell.join-d:before{height:calc(100% + 5px)}
+  .controls{margin-top:7px;gap:6px}.controls button{min-height:44px;padding:7px 4px;font-size:13px}
+  .legend{margin-top:7px;font-size:10px}
+  .trail-preview{display:block;min-height:42px;border-radius:10px;background:#eff3e9;padding:5px 8px;margin-top:7px;font-weight:750;color:#315f50;overflow-wrap:anywhere}
+  .trail-preview .mini-status{display:block;font-weight:500;color:var(--muted);font-size:11px}
+  .trail-preview .mini-status.error{color:#a84935}.trail-preview .mini-status.win{color:#2b794c}
+  .side .card{padding:12px}
+}
+@media(max-width:360px){header{flex-direction:row;align-items:center}.level-select{align-self:auto}.level-select select{max-width:90px}.level-select button{min-width:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand"><a href="../" aria-label="返回合集 / Back to games" title="Games" style="color:inherit;text-decoration:none;font-size:20px">‹</a><span class="logo">⌁</span><span id="brand">LETTER TRAILS</span></div><div class="lang"><button id="en" aria-label="English">EN</button><button id="zh" aria-label="中文">中文</button></div></div>
+<header><div><div class="eyebrow" id="eyebrow">THE DAILY PATH · 01</div><h1 id="heading">Find the words.</h1><p id="intro">Every step tells a story.</p></div><nav class="level-select" aria-label="Puzzle"><button id="prev" aria-label="Previous puzzle">‹</button><select id="levels" aria-label="Puzzle number"></select><button id="next" aria-label="Next puzzle">›</button></nav></header>
+<div class="layout">
+<section class="card"><div class="board-title"><b id="boardtitle">Trace the trail</b><span class="pill" id="count"></span></div><div class="grid" id="grid" role="group" aria-label="Puzzle grid"></div><div class="legend"><span><i class="lg path"></i><span id="legpath">Your trail</span></span><span><i class="lg fixed"></i><span id="legfixed">Required cell</span></span><span><i class="lg cross"></i><span id="legcross">Ruled out</span></span></div><div class="trail-preview" aria-hidden="true"><span id="miniLetters"></span><span class="mini-status" id="miniStatus"></span></div>
+<div class="controls"><button id="trace">✎ Trace</button><button id="cross">× Cross out</button><button id="undo">↶ Undo</button></div><div class="controls"><button id="hint">◇ Hint</button><button id="reset">↻ Reset</button><button class="primary" id="check">Check trail</button></div></section>
+<div class="side"><section class="card"><h2 id="reveal">Hidden message</h2><div class="message"><span class="sub" id="fragment">LETTERS YOU HAVE FOUND</span><span id="letters"></span></div><p class="status" role="status" id="status"></p><div class="progress" id="progress"></div></section>
+<section class="card"><h2 id="how">How to play</h2><ol class="steps"><li><span>1</span><div id="step1">Start at S. Tap or slide through neighboring squares, then finish at E.</div></li><li><span>2</span><div id="step2">Numbers tell how many squares the trail uses in each row and column. Pass through the diamond-marked squares.</div></li><li><span>3</span><div id="step3">Use Cross out to mark dead ends. When every clue matches, check the trail to read the message.</div></li></ol></section></div></div>
+<div class="footnote" id="footnote">24 handcrafted messages · no timer, no pressure</div>
+</main><script src="puzzles.js"></script><script>
+const {puzzles,adjacent,clues}=Trails,$=x=>document.getElementById(x);
+const copy={
+en:{brand:'LETTER TRAILS',heading:'Find the words.',intro:'Every step tells a story.',boardtitle:'Trace the trail',legpath:'Your trail',legfixed:'Required cell',legcross:'Ruled out',trace:'✎ Trace',cross:'× Cross out',undo:'↶ Undo',hint:'◇ Hint',reset:'↻ Reset',check:'Check trail',reveal:'Hidden message',fragment:'LETTERS YOU HAVE FOUND',how:'How to play',step1:'Start at S. Tap or slide through neighboring squares, then finish at E.',step2:'Numbers tell how many squares the trail uses in each row and column. Pass through the diamond-marked squares.',step3:'Use Cross out to mark dead ends. When every clue matches, check the trail to read the message.',footnote:'24 original messages · no timer, no pressure',start:'Choose the next square beside S.',crossMode:'Tap a square to rule it out; tap again to clear.',traceMode:'Tap or slide from the trail tip to extend it.',needNeighbor:'Choose an unused square next to the end of the trail.',blocked:'Clear the cross before using this square.',fixed:'This square is required in the trail.',used:'Undo or tap an earlier square to retrace.',over:'A row or column is over its clue. Try another route.',endEarly:'You need more squares before reaching E.',wrong:'Match all clues and visit every required square before finishing at E.',win:'Beautiful! You found the message.',hinted:'A correct next step has been revealed.',solved:'Solved',puzzle:'Puzzle',count:(a,b)=>a+' / '+b+' squares',row:(a,b)=>'Row '+a+': '+b, col:(a,b)=>'Column '+a+': '+b},
+zh:{brand:'寻字小径',heading:'寻路，寻字。',intro:'每一步，都藏着一句话。',boardtitle:'探索小径',legpath:'已选路径',legfixed:'必经方格',legcross:'排除方格',trace:'✎ 连线',cross:'× 排除',undo:'↶ 撤销',hint:'◇ 提示',reset:'↻ 重置',check:'验证路径',reveal:'隐藏的话语',fragment:'目前找到的字',how:'玩法说明',step1:'从 S 出发，点击或滑动相邻方格，最后到达 E。',step2:'每行每列的数字表示路径经过的方格数量，带菱形标记的方格必须经过。',step3:'切换排除模式标记不经过的方格。所有数字符合后，验证路径即可读出隐藏的话。',footnote:'24 个原创谜题 · 无计时，慢慢来',start:'从 S 旁边的方格开始吧。',crossMode:'点击方格排除，再点击一次取消。',traceMode:'点击或从路径末端滑动延伸路径。',needNeighbor:'请选择路径末端旁边未走过的方格。',blocked:'请先取消该方格的排除标记。',fixed:'此方格是必经方格。',used:'可以撤销，或点击之前经过的方格退回。',over:'有一行或一列超过数字线索，请试试别的路线。',endEarly:'到达 E 前还需要经过更多方格。',wrong:'请匹配所有数字、经过必经方格，并到达 E。',win:'太棒了！你找到了隐藏的话。',hinted:'已显示正确的下一步。',solved:'已完成',puzzle:'第',count:(a,b)=>a+' / '+b+' 格',row:(a,b)=>'第 '+a+' 行：'+b,col:(a,b)=>'第 '+a+' 列：'+b}};
+const KEY='letter-trails-v1';let saved={lang:navigator.language.startsWith('zh')?'zh':'en',levels:{en:0,zh:0},boards:{},solved:{en:[],zh:[]}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.boards&&v?.levels&&v?.solved&&copy[v.lang])saved=v}catch{}
+let lang=saved.lang,level=saved.levels[lang]||0,p,path,marks,history,mode,statusKey,statusKind,won;
+function persist(){saved.lang=lang;saved.levels[lang]=level;saved.boards[lang+level]={path,marks:[...marks],won};try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
+function load(i){level=Math.max(0,Math.min(puzzles[lang].length-1,i));p=puzzles[lang][level];const b=saved.boards[lang+level];path=b?.path?.[0]===p.start?b.path.slice():[p.start];marks=new Set(b?.marks||[]);won=!!b?.won;history=[];mode='trace';statusKey=won?'win':'start';statusKind=won?'win':'';render();persist()}
+function remember(){history.push({path:path.slice(),marks:[...marks],won});if(history.length>100)history.shift()}
+function setStatus(key,kind=''){statusKey=key;statusKind=kind}
+function render(){
+  const t=copy[lang];document.documentElement.lang=lang;document.title=lang==='zh'?'寻字小径':'Letter Trails';
+  for(const key of ['brand','heading','intro','boardtitle','legpath','legfixed','legcross','trace','cross','undo','hint','reset','check','reveal','fragment','how','step1','step2','step3','footnote'])$(key).textContent=t[key];
+  $('eyebrow').textContent=(lang==='zh'?'寻字小径 · ':'THE WORD PATH · ')+String(level+1).padStart(2,'0');
+  $('en').classList.toggle('on',lang==='en');$('zh').classList.toggle('on',lang==='zh');
+  $('en').setAttribute('aria-pressed',lang==='en');$('zh').setAttribute('aria-pressed',lang==='zh');
+  const sel=$('levels');sel.replaceChildren();puzzles[lang].forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent=lang==='zh'?'第 '+(i+1)+' 关':t.puzzle+' '+(i+1);if(saved.solved[lang].includes(i))o.textContent+=' ✓';sel.append(o)});sel.value=level;
+  $('prev').disabled=level===0;$('next').disabled=level===puzzles[lang].length-1;
+  $('progress').replaceChildren(...puzzles[lang].map((_,i)=>{const s=document.createElement('span');s.className=i===level?'current':saved.solved[lang].includes(i)?'solved':'';return s}));
+  buildBoard();updateBoard();
+}
+let renderedPuzzle,cellNodes=[],rowNodes=[],colNodes=[];
+function buildBoard(){
+  if(renderedPuzzle===p)return;
+  renderedPuzzle=p;cellNodes=[];rowNodes=[];colNodes=[];
+  const g=$('grid'),fragment=document.createDocumentFragment();
+  g.style.gridTemplateColumns='repeat('+(p.size+1)+',minmax(0,1fr))';
+  function clue(value){const e=document.createElement('div');e.className='clue';e.textContent=value;const sm=document.createElement('small');e.append(sm);return e}
+  const c=document.createElement('div');c.className='corner';c.textContent='⌁';fragment.append(c);p.cols.forEach(x=>{const node=clue(x);colNodes.push(node);fragment.append(node)});
+  for(let r=0;r<p.size;r++){
+    const row=clue(p.rows[r]);rowNodes.push(row);fragment.append(row);
+    for(let col=0;col<p.size;col++){
+      const i=r*p.size+col,e=document.createElement('button');
+      e.className='cell';e.dataset.cell=i;e.textContent=p.cells[i];
+      if(p.given.includes(i))e.classList.add('given');
+      if(i===p.start||i===p.end){e.classList.add(i===p.start?'start':'end');const span=document.createElement('span');span.className='tag';span.textContent=i===p.start?'S':'E';e.append(span)}
+      cellNodes.push(e);fragment.append(e);
+    }
+  }
+  g.replaceChildren(fragment);
+}
+function updateBoard(){
+  const t=copy[lang],g=$('grid');
+  $('count').textContent=t.count(path.length,p.length);$('trace').classList.toggle('on',mode==='trace');$('cross').classList.toggle('on',mode==='cross');
+  $('trace').setAttribute('aria-pressed',mode==='trace');$('cross').setAttribute('aria-pressed',mode==='cross');$('undo').disabled=!history.length;$('hint').disabled=won;$('check').disabled=won;
+  const letters=won?p.phrase:path.map(i=>p.cells[i]).join(lang==='zh'?'':' ');
+  $('letters').textContent=letters;$('miniLetters').textContent=letters;$('status').textContent=t[statusKey];$('status').className='status '+statusKind;
+  $('miniStatus').textContent=t[statusKey];$('miniStatus').className='mini-status '+statusKind;
+  g.classList.toggle('completed',won);
+  const {rows,cols}=clues(path,p.size);
+  function clue(node,value,current,label){node.classList.toggle('done',value===current);node.classList.toggle('over',current>value);node.setAttribute('aria-label',label+' ('+current+')');node.lastChild.textContent=current}
+  rowNodes.forEach((n,i)=>clue(n,p.rows[i],rows[i],t.row(i+1,p.rows[i])));
+  colNodes.forEach((n,i)=>clue(n,p.cols[i],cols[i],t.col(i+1,p.cols[i])));
+  const ready=mode==='trace'&&!won&&path.length<p.length&&path.at(-1)!==p.end?adjacent(path.at(-1),p.size):[];
+  for(let i=0;i<cellNodes.length;i++){
+    const e=cellNodes[i],k=path.indexOf(i);
+    e.setAttribute('aria-label',t.row(Math.floor(i/p.size)+1,i%p.size+1)+' '+p.cells[i]+(i===p.start?' S':i===p.end?' E':''));
+    e.setAttribute('aria-pressed',k>=0);
+    e.classList.toggle('selected',k>=0);e.classList.toggle('crossed',marks.has(i));
+    e.classList.toggle('ready',k<0&&ready.includes(i));e.classList.toggle('tip',i===path.at(-1));
+    const next=k>=0?path[k+1]:undefined;
+    for(const dir of ['r','l','d','u'])e.classList.toggle('join-'+dir,next!==undefined&&dir===(next===i+1?'r':next===i-1?'l':next>i?'d':'u'));
+  }
+}
+function play(i){
+ if(won)return;
+ if(mode==='cross'){
+   if(i===p.start||i===p.end||p.given.includes(i)||path.includes(i)){setStatus('fixed','error');updateBoard();reject(i);return}
+   remember();marks.has(i)?marks.delete(i):marks.add(i);setStatus('crossMode');
+ }else{
+   const at=path.indexOf(i);if(at>=0){if(at===path.length-1)return;remember();path=path.slice(0,at+1);setStatus('traceMode')}
+   else if(marks.has(i)){setStatus('blocked','error');reject(i)}
+   else if(path.at(-1)===p.end||!adjacent(path.at(-1),p.size).includes(i)||path.length>=p.length){setStatus('needNeighbor','error');reject(i)}
+   else{remember();path.push(i);const {rows,cols}=clues(path,p.size);const over=rows.some((x,k)=>x>p.rows[k])||cols.some((x,k)=>x>p.cols[k]),early=i===p.end&&path.length!==p.length;setStatus(over?'over':early?'endEarly':'traceMode',over||early?'error':'')}
+ }
+ updateBoard();if(!gesture)persist();
+}
+function reject(i){const e=cellNodes[i];e.classList.remove('reject');void e.offsetWidth;e.classList.add('reject')}
+function check(){
+ const {rows,cols}=clues(path,p.size);
+ if(path.length===p.length&&path.at(-1)===p.end&&p.given.every(x=>path.includes(x))&&rows.every((x,i)=>x===p.rows[i])&&cols.every((x,i)=>x===p.cols[i])){
+   won=true;if(!saved.solved[lang].includes(level))saved.solved[lang].push(level);setStatus('win','win');
+ }else setStatus('wrong','error');render();persist()
+}
+$('trace').onclick=()=>{mode='trace';setStatus(won?'win':'traceMode',won?'win':'');render()};
+$('cross').onclick=()=>{mode='cross';setStatus(won?'win':'crossMode',won?'win':'');render()};
+$('undo').onclick=()=>{const h=history.pop();if(!h)return;path=h.path;marks=new Set(h.marks);won=h.won;setStatus(won?'win':'traceMode',won?'win':'');render();persist()};
+$('hint').onclick=()=>{if(won)return;remember();let k=0;while(k<path.length&&path[k]===p.solution[k])k++;path=p.solution.slice(0,Math.min(k+1,p.length));for(const i of path)marks.delete(i);mode='trace';setStatus('hinted');render();persist()};
+$('reset').onclick=()=>{remember();path=[p.start];marks=new Set();won=false;mode='trace';setStatus('start');render();persist()};
+$('check').onclick=check;$('levels').onchange=e=>load(Number(e.target.value));$('prev').onclick=()=>load(level-1);$('next').onclick=()=>load(level+1);
+for(const l of ['en','zh'])$(l).onclick=()=>{if(lang===l)return;persist();lang=l;load(saved.levels[l]||0)};
+
+// Capture on the persistent board, never on a cell that could disappear.
+// A short tap uses the existing action; slide traces only adjacent cells,
+// with interpolation for fast moves and a center zone to avoid diagonal grazes.
+const grid=$('grid');let gesture=null,suppressClickUntil=0;
+function hit(x,y,sliding=false){
+  const first=cellNodes[0]?.getBoundingClientRect(),last=cellNodes.at(-1)?.getBoundingClientRect();
+  if(!first||first.width<=0)return -1;
+  const dx=(last.left-first.left)/(p.size-1),dy=(last.top-first.top)/(p.size-1);
+  const col=Math.round((x-first.left-first.width/2)/dx),row=Math.round((y-first.top-first.height/2)/dy);
+  if(col<0||row<0||col>=p.size||row>=p.size)return -1;
+  const r=cellNodes[row*p.size+col].getBoundingClientRect(),padding=sliding?-.12*Math.min(r.width,r.height):2;
+  return x>=r.left-padding&&x<=r.right+padding&&y>=r.top-padding&&y<=r.bottom+padding?row*p.size+col:-1;
+}
+function slide(i){
+  if(i<0||i===path.at(-1))return;
+  if(i===path.at(-2)||(!path.includes(i)&&!marks.has(i)&&path.at(-1)!==p.end&&path.length<p.length&&adjacent(path.at(-1),p.size).includes(i)))play(i);
+}
+grid.addEventListener('pointerdown',e=>{
+  if(won||gesture||!e.isPrimary||e.button!==0)return;
+  const i=hit(e.clientX,e.clientY);if(i<0)return;
+  e.preventDefault();gesture={id:e.pointerId,i,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false,trace:mode==='trace',before:{path:path.slice(),marks:[...marks],won},history:history.slice(),statusKey,statusKind};
+  grid.setPointerCapture(e.pointerId);
+});
+grid.addEventListener('pointermove',e=>{
+  const g=gesture;if(!g||g.id!==e.pointerId)return;
+  if(!g.moved){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<7)return;g.moved=true;grid.classList.add('dragging');
+    if(g.trace){const index=path.indexOf(g.i);if(index!==-1&&index<path.length-1)play(g.i);else slide(g.i)}
+  }
+  if(!g.trace)return;
+  const samples=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[];
+  for(const point of samples.length?samples:[e]){
+    const x=point.clientX,y=point.clientY,steps=Math.min(80,Math.ceil(Math.hypot(x-g.lastX,y-g.lastY)/8));
+    for(let j=1;j<=steps;j++)slide(hit(g.lastX+(x-g.lastX)*j/steps,g.lastY+(y-g.lastY)*j/steps,true));
+    g.lastX=x;g.lastY=y;
+  }
+});
+function finish(e,cancel=false){
+  const g=gesture;if(!g||g.id!==e.pointerId)return;
+  if(cancel){path=g.before.path;marks=new Set(g.before.marks);won=g.before.won;history=g.history;statusKey=g.statusKey;statusKind=g.statusKind;updateBoard()}
+  else if(!g.moved&&hit(e.clientX,e.clientY)===g.i)play(g.i);
+  else if(g.moved&&g.trace)slide(hit(e.clientX,e.clientY,true));
+  gesture=null;grid.classList.remove('dragging');suppressClickUntil=performance.now()+400;persist();
+  if(grid.hasPointerCapture(e.pointerId))grid.releasePointerCapture(e.pointerId);
+}
+grid.addEventListener('pointerup',e=>finish(e));
+grid.addEventListener('pointercancel',e=>finish(e,true));
+grid.addEventListener('lostpointercapture',e=>finish(e,true));
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(!b)return;if(e.detail!==0&&performance.now()<suppressClickUntil)return;play(Number(b.dataset.cell))});
+load(level);
+</script>
+</body></html>
