@@ -1,0 +1,3 @@
+// 把各个界面画出来看：node look.js [关号]
+const H=require('./h.js'),{Play}=require(H.J+'play.js'),n=(+process.argv[2]||1)-1,a=[];
+const g=H.make(390,780,1.5,process.argv[3]||'zh',{lang:process.argv[3]||'zh',cur:n,stars:n?{0:3,1:2,2:1,3:3}:{}});g.run(6);a.push(g.copy());g.tap('pick');g.run(.1);a.push(g.copy());g.app.open(n);g.run(.6);a.push(g.copy());let w=0;const go=s=>{for(let i=0;i<s*60;i++){g.app.tick(1/60);if(w--<0&&g.app.play.phase==='play'){const e=Play.bot(g.app.play.m,1,Math.random);if(e){g.ele(e);w=35}}}};go(5);a.push(g.copy());go(9);const b=g.app.play.m.lot.all.find(e=>!e.gone&&require(H.J+'lot.js').Lot.block(g.app.play.m.lot,e));if(b){g.ele(b);g.run(.12)}a.push(g.copy());H.sheet(a,'look'+(n+1));

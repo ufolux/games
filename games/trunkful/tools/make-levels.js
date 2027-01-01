@@ -1,0 +1,27 @@
+// 出题：先从里往外摆小象（倒着就是出场顺序，所以一定走得完），再让机器人按顺序放象、边放边按沙画的样子定颜色，最后反复试玩挑难度
+const fs=require('fs'),J=__dirname+'/../game/js/',{Lot}=require(J+'lot.js'),{Pics}=require(J+'pics.js'),{Play}=require(J+'play.js'),{Sand}=require(J+'sand.js'),{isMainThread,Worker,workerData,parentPort}=require('worker_threads'),os=require('os');
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function herd(pic,n,r,big){ // 每种颜色分几只、多大
+  const tot=Sand.W*Sand.H,u=tot/(n*(1.55+big*.5)),out=[];pic.cnt.forEach((q,i)=>{let b=q/u,any=false;while(b>.55||!any){const o=[0,1,2].filter(k=>!any||Lot.SIZE[k].cap<=b+.7),w=o.map(k=>Lot.SIZE[k].cap<=b+.7?[1.2,1,big][k]:k?0:1);let s=r()*w.reduce((a,c)=>a+c,0),k=0;while((s-=w[k])>0&&k<w.length-1)k++;out.push({k:o[k],c:i+1});b-=Lot.SIZE[o[k]].cap;any=true}});return out}
+function place(ks,gw,gh,r,out){ // 倒着摆：新摆的这只要能直接走出去
+  const a=[],cx=gw/2,cy=gh/2;for(const k of ks){let best=null,v=1e9;for(let d=0;d<4;d++){const [w,h]=Lot.box(k,d),bias=r()*5;for(let y=0;y+h<=gh;y++)for(let x=0;x+w<=gw;x++){if(a.some(o=>x<o.x+o.w&&o.x<x+w&&y<o.y+o.h&&o.y<y+h))continue;const e={id:-1,x,y,k,d,w,h,gone:false};if(Lot.block({all:a},e))continue;let blocks=0;for(const o of a){const q=o.d%2?(y<o.y+o.h&&o.y<y+h&&(o.d===1?x>=o.x+o.w:x+w<=o.x)):(x<o.x+o.w&&o.x<x+w&&(o.d===2?y>=o.y+o.h:y+h<=o.y));if(q&&!o.stuck)blocks++}const s=Math.hypot((x+w/2-cx)/gw*1.15,(y+h/2-cy)/gh)*40-Math.min(3,blocks)*out+bias+r()*2;if(s<v){v=s;best=e}}}if(!best)return null;best.id=a.length;a.push(best);a.forEach(o=>{o.stuck=!!Lot.block({all:a},o)})}return a}
+function make(o,seed){
+  const r=rng(seed),pic=Pics.get(o.pic),h=herd(pic,o.n,r,o.big),list=place(shuffle(h.map(e=>e.k),r),o.w,o.h,r,o.deep);if(!list)return null;
+  // 摆的倒序就是出场顺序，边模拟边给颜色
+  const bag=h.slice(),sum={};h.forEach(e=>sum[e.c]=(sum[e.c]||0)+Lot.SIZE[e.k].cap);const order=list.slice().reverse().map(e=>e.id);list.forEach(e=>e.c=0);
+  const L={cap:o.cap,lot:Lot.encode(list)},P=Play.create(L,pic,seed&1023),E=P.lot.all;for(let c=1;c<=pic.pal.length;c++)P.sum[c]=sum[c];let i=0,wait=0;
+  for(let t=0;t<60*400&&i<order.length;t++){P.step();if(P.over){if(P.over==='stuck')return null;break}
+    if(wait-->0||P.busy>=(P.still>150?P.cap:Math.max(3,P.cap-o.room)))continue;const a=P.sand.reach(P.K),need={};P.riders.forEach(q=>{if(!q.full)need[q.c]=(need[q.c]||0)+q.cap-q.got});
+    const free=Lot.free(P.lot),sc=c=>a[c]*2.4-(need[c]||0)+r()*40,opt=[...new Set(bag.filter(b=>free.some(e=>e.k===b.k)).map(b=>b.c))].map(c=>[sc(c),c]).sort((p,q)=>q[0]-p[0]);let pick=opt[0];if(r()<o.twist&&opt.length>1&&P.busy<(o.cap===4?1:o.cap-2))pick=opt[1+(r()*(opt.length-1)|0)];else if(pick[0]<0&&P.busy>1&&P.still<150)continue;
+    const c=pick[1],ks=free.filter(e=>bag.some(b=>b.k===e.k&&b.c===c)),e=ks[r()*ks.length|0];bag.splice(bag.findIndex(b=>b.k===e.k&&b.c===c),1);e.c=c;list[e.id].c=c;e.cap=Math.round(pic.cnt[c-1]*Lot.SIZE[e.k].cap/sum[c]);if(P.go(e)!=='ok')throw new Error('blocked');i++;wait=25}
+  if(i<order.length)return null;L.lot=Lot.encode(shuffle(list,r));L.n=list.length;return L}
+function run(L,pic,skill,seed){const r=rng(seed),P=Play.create(L,pic,seed);let w=0;for(let t=0;t<60*600;t++){P.step();if(P.over)return{win:P.over==='win',t:P.t/60,left:P.left};if(w-->0)continue;const e=Play.bot(P,skill,r);if(e){P.go(e);w=18+r()*30|0}}return{win:false,t:600,left:P.left}}
+// n 只数，w h 空地格数，big 大象多不多，deep 挡得多深，room 出题时留几个空位，twist 掺多少够不着的颜色
+const N=[6,7,8,10,11,13,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38];
+const CAP=i=>i<9?6:i<19?5:i%3===1?4:5; // 路上最多几只
+const spec=i=>{const n=N[i],k=i/29;return{pic:i,n,cap:CAP(i),w:n<9?14:n<15?17:n<20?20:n<27?22:24,h:n<9?12:n<15?15:n<20?18:n<27?20:23,big:.25+k*.35,deep:2+k*3,room:i<5?3:i<12?2:1,twist:.04+k*.22}};
+// 乱点也能过的比例，越往后越低
+const goal=i=>i<3?1:i<6?.85:Math.max(.1,.7-i*.03);
+if(!isMainThread){const i=workerData,pic=Pics.get(i),o=spec(i);let best=null,bv=1e9,tried=0;for(let s=1;s<=(+process.env.TRY||14);s++){const L=make(o,i*1000+s);if(!L)continue;tried++;let sm=0,T=0;const A=4;for(let q=0;q<A;q++){const z=run(L,pic,.96,77+q*31);sm+=z.win;T+=z.t}if(sm<A-(bv>50?1:0))continue;let lo=0;const Z=8;for(let q=0;q<Z;q++)lo+=run(L,pic,0,5+q*17).win;const v=Math.abs(lo/Z-goal(i))+(A-sm)*60;if(v<bv){bv=v;best={...L,smart:sm/A,luck:lo/Z,sec:Math.round(T/A),open:Lot.free(Lot.decode(L.lot)).length}}if(bv<.07)break}parentPort.postMessage({i,best,tried})}
+else{const only=process.argv[2]?process.argv[2].split(',').map(v=>v-1):[...Array(Pics.n).keys()],f=J+'levels.js',out=fs.existsSync(f)&&process.argv[2]?require(f).Levels.slice():[],todo=only.slice();let run=0;const next=()=>{if(!todo.length){if(!run){fs.writeFileSync(f,'// tools/make-levels.js 生成，写法见 lot.js\n(function (G) {\n  G.Levels = [\n'+out.map(L=>'    { cap: '+L.cap+", lot: '"+L.lot+"' },").join('\n')+"\n  ];\n})(typeof window === 'undefined' ? module.exports : window);\n")}return}const i=todo.shift();run++;const w=new Worker(__filename,{workerData:i});w.on('error',e=>{throw e});w.on('message',m=>{run--;if(m.best){out[i]=m.best;console.log(i+1,'象',m.best.n,'认真',m.best.smart,'乱点',m.best.luck,'秒',m.best.sec,'开局能走',m.best.open,'试',m.tried)}else console.log(i+1,'没出成',m.tried);next()})};for(let k=0;k<Math.max(2,os.cpus().length);k++)next()}

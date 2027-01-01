@@ -1,0 +1,12 @@
+{
+  "order": 12,
+  "name": {
+    "zh": "小象搬沙",
+    "en": "Trunkful"
+  },
+  "about": {
+    "zh": "放小象上路，用鼻子吸走沙画底下同色的沙，把整幅画搬空。30 关，30 幅沙画。",
+    "en": "Send elephants out to carry a falling sand painting away, one color and one trunkful at a time. 30 levels."
+  },
+  "color": "#d9772b"
+}
