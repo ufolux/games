@@ -9,3 +9,4 @@ A relaxing, original cylindrical match-two puzzle. Match identical topmost tiles
 - Progress, language and sound preferences use the unique `jade-tower-v1` local storage key. The timer is informational rather than a deadline.
 - Model tests: `node tests/model.test.js`
 - Browser tests (Chromium + Python Playwright): `python tests/browser.py`
+- Mobile touch tests (flick inertia, cancellation, small screens, matching): `python tests/mobile.py`
