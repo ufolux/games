@@ -9,3 +9,7 @@ All art is original inline SVG and CSS. No network assets or runtime dependencie
 Run the game directly by serving `game/` with a static server. Run `python tests/browser.py` with Python Playwright and Chromium installed to test the actual game entry point.
 
 Run `npm install --no-save jsdom && node tests/play.js` to check all 30 deterministic solutions, hint search, UI events, undo and local persistence without a browser.
+
+Mobile controls: tap a flower and its destination, or drag a blossom directly to a matching garland or the holding basket. Valid targets highlight before release; a canceled gesture makes no move. Phone layouts keep the workbench and hanging strings together, and reduced-motion settings disable decorative motion.
+
+Run `python tests/touch.py` to exercise real touchscreen and mouse drag gestures, cancellation, invalid destinations, tap play, undo and compact mobile layout (set `CHROMIUM` to a custom browser path if needed).

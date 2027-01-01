@@ -2,8 +2,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const words={
- zh:{home:'合集',title:'花串物语',level:'关卡',levels:'关卡',garlands:'悬挂花串',garlandtip:'选花朵，再选同色花串',basket:'备用花篮',feed:'花艺工作台',feedtip:'只能取下每列最上方的花',undo:'撤销',hint:'提示',reset:'重来',help:'选中花朵，点击对应花串，或放进备用花篮。连成四朵同色花即完成一串；提前留意下一串需要的颜色。',next:'下一串',finished:'完成',wrong:'需要另一种花色',choose:'先选择一朵花',full:'花篮已满，试试撤销',good:'花串完成！',done:'满室花香',won:'所有花串都编好了！',continue:'下一关',again:'再玩一次',close:'关闭',lane:'花列',remaining:'朵剩余',hintNone:'当前路线走不通，试试撤销或重来',basketMove:'把花放进花篮',hookMove:'将选中的花放到闪烁的花串',select:'请选择关卡',all:'花艺大师！',congrats:'已完成全部30关，你的花房开满鲜花。'},
- en:{home:'Games',title:'Petal Strings',level:'LEVEL',levels:'Puzzles',garlands:'Hanging garlands',garlandtip:'Pick a flower, then its color',basket:'Holding basket',feed:'Flower workbench',feedtip:'Only the top blossom can be picked',undo:'Undo',hint:'Hint',reset:'Restart',help:'Pick a flower and tap a matching garland, or park it in the basket. Four matching flowers finish a string. Watch the next color on each tag.',next:'Next',finished:'Done',wrong:'This string needs a different color',choose:'Pick a flower first',full:'Basket full. Try undoing a move.',good:'Garland complete!',done:'A room in bloom',won:'Every garland is complete!',continue:'Next puzzle',again:'Play again',close:'Close',lane:'STEM',remaining:'left',hintNone:'No route found. Try undo or restart.',basketMove:'Park the selected flower in the basket',hookMove:'Place the flower on the highlighted string',select:'Choose a puzzle',all:'Master florist!',congrats:'All 30 puzzles are in bloom!'}
+ zh:{home:'合集',title:'花串物语',level:'关卡',levels:'关卡',garlands:'悬挂花串',garlandtip:'轻点或拖拽花朵至同色花串',basket:'备用花篮',feed:'花艺工作台',feedtip:'只能取下每列最上方的花',undo:'撤销',hint:'提示',reset:'重来',help:'轻点花朵后再点目标，也可以直接拖动花朵到对应花串或备用花篮。连成四朵同色花即完成一串；提前留意下一串需要的颜色。',next:'下一串',finished:'完成',wrong:'需要另一种花色',choose:'先选择一朵花',full:'花篮已满，试试撤销',good:'花串完成！',done:'满室花香',won:'所有花串都编好了！',continue:'下一关',again:'再玩一次',close:'关闭',lane:'花列',remaining:'朵剩余',hintNone:'当前路线走不通，试试撤销或重来',basketMove:'把花放进花篮',hookMove:'将选中的花放到闪烁的花串',select:'请选择关卡',all:'花艺大师！',congrats:'已完成全部30关，你的花房开满鲜花。'},
+ en:{home:'Games',title:'Petal Strings',level:'LEVEL',levels:'Puzzles',garlands:'Hanging garlands',garlandtip:'Tap or drag to a matching string',basket:'Holding basket',feed:'Flower workbench',feedtip:'Only the top blossom can be picked',undo:'Undo',hint:'Hint',reset:'Restart',help:'Tap a flower and its destination, or drag it straight to the matching string or basket. Four matching flowers finish a string. Watch the next color on each tag.',next:'Next',finished:'Done',wrong:'This string needs a different color',choose:'Pick a flower first',full:'Basket full. Try undoing a move.',good:'Garland complete!',done:'A room in bloom',won:'Every garland is complete!',continue:'Next puzzle',again:'Play again',close:'Close',lane:'STEM',remaining:'left',hintNone:'No route found. Try undo or restart.',basketMove:'Park the selected flower in the basket',hookMove:'Place the flower on the highlighted string',select:'Choose a puzzle',all:'Master florist!',congrats:'All 30 puzzles are in bloom!'}
 };
 const colors=[
  ['玫瑰','Rose','#d87489','#f8afad','#a94362'],['蓝绣球','Sky','#679ebd','#abd6e1','#386e9b'],['金盏菊','Gold','#dfa744','#ffe0a0','#b6752f'],['紫苑','Lilac','#a389c6','#ded0f2','#76569d'],['薄荷花','Mint','#78ab8c','#c4e6bd','#4f886b'],['珊瑚花','Coral','#e28d60','#ffd1a8','#b75642']
@@ -60,7 +60,7 @@ function render(){
  const q=lane.slice(state.pos[i]),picked=selected?.type==='lane'&&selected.index===i;
  return `<div class="lane"><h3>${t('lane')} ${i+1}</h3><button data-lane="${i}" class="${picked?'selected':''}" ${q.length?'':'disabled'} aria-label="${q.length?name(q[0]):t('finished')}">${q.length?flower(q[0]):'✓'}</button>${q.slice(1,3).map(c=>`<span class="preview">${flower(c)}</span>`).join('')}<span class="more">${q.length} ${t('remaining')}</span></div>`;
  }).join('');
- $('undo').disabled=!history.length;newSlot=null;save();
+ $('undo').disabled=!history.length;refreshSelection();newSlot=null;save();
 }
 function transition(s,src,dest){
  const c=sourceColor(s,src);
@@ -72,15 +72,51 @@ function transition(s,src,dest){
  if(dest==='basket')next.basket.push(c);else next.counts[dest]++;
  return next;
 }
-function pick(type,index){if(won)return;const src={type,index};selected=(selected?.type===type&&selected.index===index)?null:src;hinted=null;render();}
-function move(dest,el){
+function refreshSelection(src=selected){
+ const c=sourceColor(state,src);
+ document.querySelectorAll('[data-lane],[data-basket]').forEach(b=>{
+   const type=b.hasAttribute('data-lane')?'lane':'basket',i=Number(b.dataset[type]);
+   const on=src?.type===type&&src.index===i;
+   b.classList.toggle('selected',on);
+   if(!b.classList.contains('empty'))b.setAttribute('aria-pressed',String(on));
+ });
+ document.querySelectorAll('[data-hook]').forEach(b=>b.classList.toggle('target',c!==undefined&&active(state,Number(b.dataset.hook))===c));
+ $('basket').classList.toggle('target',src?.type==='lane'&&state.basket.length<data.cap);
+}
+function pick(type,index){
+ if(won)return;const src={type,index};if(sourceColor(state,src)===undefined)return;
+ selected=(selected?.type===type&&selected.index===index)?null:src;
+ hinted=null;document.querySelectorAll('.hint').forEach(b=>b.classList.remove('hint'));
+ refreshSelection();
+}
+function fly(c,origin,target){
+ if(!origin||!target||!target.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ const box=target.getBoundingClientRect(),size=Math.min(48,box.width,box.height)||38;
+ const node=document.createElement('div');node.className='flight';node.innerHTML=flower(c);
+ Object.assign(node.style,{width:size+'px',height:size+'px',left:(origin.x-size/2)+'px',top:(origin.y-size/2)+'px'});
+ document.body.append(node);
+ const a=node.animate([{transform:'translate(0,0) scale(1.12)'},{transform:`translate(${box.left+box.width/2-origin.x}px,${box.top+box.height/2-origin.y}px) scale(.85)`}],{duration:185,easing:'cubic-bezier(.2,.8,.25,1)'});
+ a.onfinish=()=>node.remove();a.oncancel=()=>node.remove();
+}
+function sourcePoint(src){
+ const b=document.querySelector(`[data-${src.type}="${src.index}"]`);if(!b)return null;
+ const r=b.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};
+}
+function move(dest,el,origin){
  if(won)return;
  if(!selected){toast('choose');return;}
  const next=transition(state,selected,dest);
  if(!next){toast(dest==='basket'?'full':'wrong',el);return;}
+ const c=sourceColor(state,selected),from=origin||sourcePoint(selected);
+ const completed=dest!=='basket'&&next.counts[dest]%4===0;
  history.push(state);state=next;selected=null;hinted=null;
- if(dest!=='basket'){newSlot={h:dest};if(state.counts[dest]%4===0)toast('good');}
- render();if(state.counts.reduce((a,b)=>a+b,0)===data.total){won=true;unlocked=Math.max(unlocked,Math.min(30,level+1));save();setTimeout(victory,220);}
+ if(dest!=='basket'){newSlot={h:dest};if(completed)toast('good');}
+ render();
+ const hook=dest==='basket'?null:document.querySelector(`[data-hook="${dest}"]`);
+ const target=dest==='basket'?document.querySelector(`[data-basket="${state.basket.length-1}"]`):hook?.querySelectorAll('.slot')[(state.counts[dest]-1)%4];
+ fly(c,from,target);
+ if(completed&&hook)hook.classList.add('celebrate');
+ if(state.counts.reduce((a,b)=>a+b,0)===data.total){won=true;unlocked=Math.max(unlocked,Math.min(30,level+1));save();setTimeout(victory,220);}
 }
 function start(l){level=l;data=levelData(l);state=make();history=[];won=false;selected=hinted=newSlot=null;if($('dialog').open)$('dialog').close();render();}
 function victory(){if(!won)return;$('modal').innerHTML=`<div style="font-size:45px;color:#7a9675">❀</div><h2>${t(level===30?'all':'done')}</h2><p>${t(level===30?'congrats':'won')}</p><div class="modalbuttons"><button id="replay" class="secondary">${t('again')}</button>${level<30?`<button id="advance" class="primary">${t('continue')} →</button>`:''}</div>`;$('replay').onclick=()=>start(level);if($('advance'))$('advance').onclick=()=>start(level+1);if(!$('dialog').open)$('dialog').showModal();}
@@ -94,6 +130,61 @@ function solve(initial){
  for(const m of moves){const next=transition(s,m.src,m.dest),path=next&&dfs(next);if(path)return [m,...path];}return null;
  }return dfs(initial);
 }
+// Native taps remain click-driven; crossing a small movement threshold starts a direct drag.
+let drag=null,suppressClick=false;
+function dragTarget(x,y){
+ const b=document.elementFromPoint(x,y);
+ const hook=b?.closest('[data-hook]');if(hook)return {dest:Number(hook.dataset.hook),el:hook};
+ const basket=b?.closest('#basket');if(basket)return {dest:'basket',el:basket};
+ return null;
+}
+function clearDrag(){
+ if(!drag)return;
+ drag.ghost?.remove();
+ drag.button.classList.remove('drag-source');
+ document.querySelectorAll('.drop-hover,.drop-invalid').forEach(b=>b.classList.remove('drop-hover','drop-invalid'));
+ const {button,id}=drag;drag=null;
+ if(button.hasPointerCapture?.(id))button.releasePointerCapture(id);
+ refreshSelection();
+}
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||won||drag)return;
+ suppressClick=false;
+ const b=e.target.closest('[data-lane],[data-basket]');
+ if(!b||b.disabled)return;
+ const type=b.hasAttribute('data-lane')?'lane':'basket',src={type,index:Number(b.dataset[type])};
+ if(sourceColor(state,src)===undefined)return;
+ drag={id:e.pointerId,button:b,src,x:e.clientX,y:e.clientY,ghost:null};
+});
+document.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(!drag.ghost){
+   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+   drag.button.setPointerCapture(e.pointerId);
+   const ghost=document.createElement('div');ghost.className='drag-flower';ghost.innerHTML=flower(sourceColor(state,drag.src));document.body.append(ghost);
+   drag.ghost=ghost;drag.button.classList.add('drag-source');refreshSelection(drag.src);
+ }
+ e.preventDefault();
+ drag.ghost.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-82%)`;
+ document.querySelectorAll('.drop-hover,.drop-invalid').forEach(b=>b.classList.remove('drop-hover','drop-invalid'));
+ const target=dragTarget(e.clientX,e.clientY);
+ if(target)target.el.classList.add(transition(state,drag.src,target.dest)?'drop-hover':'drop-invalid');
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const {src,ghost}=drag,target=ghost&&dragTarget(e.clientX,e.clientY);
+ clearDrag();
+ if(!ghost)return;
+ suppressClick=true;
+ if(target){
+   selected=src;hinted=null;refreshSelection();
+   move(target.dest,target.el,{x:e.clientX,y:e.clientY-14});
+ }
+});
+document.addEventListener('pointercancel',clearDrag);
+document.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId&&drag.ghost)clearDrag();});
+document.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){suppressClick=false;e.preventDefault();e.stopImmediatePropagation();}},true);
+window.addEventListener('blur',clearDrag);
 $('hooks').addEventListener('click',e=>{const b=e.target.closest('[data-hook]');if(b)move(Number(b.dataset.hook),b);});
 $('basket').addEventListener('click',e=>{const b=e.target.closest('[data-basket]');if(!b)return;const i=Number(b.dataset.basket);if(i<state.basket.length)pick('basket',i);else move('basket',b);});
 $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-lane]');if(b)pick('lane',Number(b.dataset.lane));});
