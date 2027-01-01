@@ -4,6 +4,7 @@
 
 | 游戏 | 玩法 | 源码 |
 | --- | --- | --- |
+| [房间收纳 / Cozy Sort](https://skyfly.xyz/games/cozy-sort/) | 从杂乱房间找出订单物品，别装满七格临时收纳盒。30 关。 | [`games/cozy-sort`](games/cozy-sort) |
 | [Magic Pouring](https://skyfly.xyz/games/magic-pouring/) | 倒彩色液体，挖出魔法色，灌满高管。40 关加无尽模式。 | [`games/magic-pouring`](games/magic-pouring) |
 | [龟背大炮 / Turtle Cannon](https://skyfly.xyz/games/turtle-cannon/) | 两只石龟驮着宝塔隔山开炮，炮弹穿门变一大片。30 关。 | [`games/turtle-cannon`](games/turtle-cannon) |
 | [百万鸭军 / Duck Tide](https://skyfly.xyz/games/duck-tide/) | 发射小黄鸭，穿过倍增门，把螃蟹潮冲回去。20 关。 | [`games/duck-tide`](games/duck-tide) |
