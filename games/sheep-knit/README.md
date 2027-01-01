@@ -1,4 +1,4 @@
-# 羊毛出在羊身上 / Bare Sheep
+# 薅羊毛 / Shear Luck
 手机网页小游戏，不用编译：通过网页服务器打开 game/index.html 就能玩。
 - 玩法：每只羊有颜色和针数，拖到画上同色的地方就往外织；只能从最下边或挨着织好的格子接着织；没用完的羊回羊圈占一格，用完就光溜溜跑掉。撤回、提示不限；挤满了可以加格（最多两格，加了就没有金边）。
 - js/rules.js 规则和每一步；js/gen.js 出题、会算账的玩家（试难度和给提示）、照片变成图；js/levels.js 40 关（tools/pictures.js 画图，tools/make-levels.js 挑题，两分钟内跑完）；js/art.js 画面；js/sound.js 声音；js/text.js 中英文；js/app.js 玩法和界面；js/main.js 接到网页、选照片。
