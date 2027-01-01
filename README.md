@@ -1,6 +1,6 @@
 # games
 
-八款网页小游戏，中英双语，手机和电脑都能玩：https://skyfly.xyz/games/
+网页小游戏合集，中英双语，手机和电脑都能玩：https://skyfly.xyz/games/
 
 | 游戏 | 玩法 | 源码 |
 | --- | --- | --- |
@@ -17,8 +17,20 @@
 
 - `games/<名字>/game/`：游戏本体，纯 HTML、CSS 和 JavaScript，不用编译。
 - `games/<名字>/tests/`、`tools/`：测试脚本和出题工具，不会发布到网站。
-- `home/`：合集首页。
-- `scripts/build-site.sh`：把首页和各个 `game/` 拼成 `_site/`。
+- `games/<名字>/info.json`、`cover.webp`：首页卡片上的名字、介绍、底色和图片。
+- `home/`：合集首页的模板，卡片在构建时生成。
+- `scripts/build-site.sh`：把首页和各个 `game/` 拼成 `_site/`，并检查有没有漏文件。
+
+## 加一款新游戏
+
+首页不用改，按下面放好，推到 `main` 后新游戏会自动排在首页最前面。
+
+1. 新建 `games/<英文名>/`，英文名只用小写字母、数字和连字符，它就是网址的最后一段。
+2. 把游戏放进 `game/`，入口是 `game/index.html`，里面的路径都用相对路径。存档键要和别的游戏不同，因为所有游戏共用一个域名。
+3. 放一张正方形封面 `cover.webp`，480×480，用游戏自己的画面。
+4. 照着别的游戏写 `info.json`。`order` 用目前最大的数加一，数字越大越靠前。
+5. 在上面的表格里加一行，再写一份 `README.md`。
+6. 运行 `sh scripts/build-site.sh`，没有报错再提交。
 
 ## 本地打开
 
