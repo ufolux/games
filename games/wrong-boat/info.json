@@ -1,0 +1,12 @@
+{
+  "order": 9,
+  "name": {
+    "zh": "上错船了",
+    "en": "Wrong Boat"
+  },
+  "about": {
+    "zh": "点两只小动物，它们就互换座位，让每条龙舟只坐一种。50 关，还能赛龙舟、两人同屏。",
+    "en": "Tap two animals to trade seats until every dragon boat has one kind. 50 levels, races and two players."
+  },
+  "color": "#2b9aa3"
+}
