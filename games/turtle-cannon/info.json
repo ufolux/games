@@ -1,0 +1,12 @@
+{
+  "order": 2,
+  "name": {
+    "zh": "龟背大炮",
+    "en": "Turtle Cannon"
+  },
+  "about": {
+    "zh": "两只石龟驮着宝塔隔山开炮，炮弹穿门变一大片。30 关。",
+    "en": "Two stone turtles duel over a mountain, and gates turn one shot into many. 30 levels."
+  },
+  "color": "#d8432f"
+}

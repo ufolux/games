@@ -1,0 +1,12 @@
+{
+  "order": 4,
+  "name": {
+    "zh": "河豚占座",
+    "en": "Puffer Patch"
+  },
+  "about": {
+    "zh": "每行、每列、每种颜色坐一只河豚，谁也不挨着谁。60 关。",
+    "en": "One puffer per row, column and colour, and no two may touch. 60 levels."
+  },
+  "color": "#2a9c8c"
+}
