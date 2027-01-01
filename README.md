@@ -12,6 +12,7 @@
 | [牵红线 / Tangled Fates](https://skyfly.xyz/games/tangled-fates/) | 解开缠成一团的线，让一对对小动物团圆。40 关。 | [`games/tangled-fates`](games/tangled-fates) |
 | [小獭修理铺 / Otter Fix](https://skyfly.xyz/games/otter-fix/) | 拆开旧物，擦干净，修电路，再上色贴贴纸。六件物品，3D 画面。 | [`games/otter-fix`](games/otter-fix) |
 | [长狗出门 / Long Dogs Out](https://skyfly.xyz/games/long-dogs-out/) | 点一只腊肠狗，它就朝头的方向跑出去，别撞上别的狗。60 关加无尽模式。 | [`games/long-dogs-out`](games/long-dogs-out) |
+| [羊毛出在羊身上 / Bare Sheep](https://skyfly.xyz/games/sheep-knit/) | 牵彩色的羊去织画，挨着织好的地方接着织，别把羊圈挤满。40 张画，还能织自己的照片。 | [`games/sheep-knit`](games/sheep-knit) |
 
 ## 目录
 

@@ -1,0 +1,3 @@
+const {make,sheet,J}=require('./h.js'),{Gen}=require(J+'gen.js');const bot=(a,n)=>{for(let i=0;i<n&&a.app.U.S.left;i++){const m=Gen.pick(a.app.U.S,Gen.rng(i),2);if(!m)break;a.drag(m.f,m.i,m.cell);a.settle()}};
+const go=(w,h,d,l,lv,win,pad)=>{const a=make(w,h,d,l,null,pad),o=[];a.run(.2);o.push(a.copy());a.app.enter(lv);a.run(.3);bot(a,win?99:6);a.run(win?2:.1);o.push(a.copy());return o};
+sheet([...go(360,640,1.2,'en',23,false),...go(430,932,1,'en',6,true,[59,34]),...go(375,667,1.1,'zh',31,false)],'s1');sheet([...go(1280,760,.8,'en',27,false),...go(844,390,1,'zh',5,true)],'s2');sheet([...go(820,1180,.8,'zh',36,false)],'s3');

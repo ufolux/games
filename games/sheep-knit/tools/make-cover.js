@@ -1,0 +1,5 @@
+// 首页封面 cover.webp，用游戏自己的画面拼。node make-cover.js 输出路径
+const fs=require('fs'),path=require('path'),{createCanvas}=require('@napi-rs/canvas'),J=['../js/','../game/js/'].map(p=>path.join(__dirname,p)).find(p=>fs.existsSync(p+'art.js')),{Art}=require(J+'art.js'),{Levels}=require(J+'levels.js'),{Rules}=require(J+'rules.js');
+const c=createCanvas(480,480),x=c.getContext('2d');Art.back(x,480,480,0);const L=Levels[7],P=336,s=P/L.n,X=72,Y=34;Art.loom(x,X,Y,P,13);const S=Rules.make(L);for(let i=0;i<L.n*L.n;i++)if((i/L.n|0)+Math.sin(i%L.n*.5)*1.6>7.5-(i%L.n)*.12)S.done[i]=1;
+for(let i=0;i<L.n*L.n;i++)Art.cell(x,X+i%L.n*s,Y+(i/L.n|0)*s,s,L.pal[S.g[i]],S.done[i]?'done':Rules.open(S,i)?'open':'');
+const sh=(a,b,z,col,k,m,bare)=>{x.save();x.fillStyle='rgba(40,30,60,.22)';Art.el(x,a,b+z*.49,z*.36,z*.07);x.fill();x.translate(a,b);x.scale(z,z);bare?Art.bare(x,col,m,1):Art.sheep(x,col,k,m);x.restore()};sh(250,118,92,'#2bb3a3',.5,'joy');sh(84,388,150,'#ff8f35',1,'');sh(396,388,150,'#e8433f',1,'');sh(240,394,140,'#ffcd3a',0,'joy',true);fs.writeFileSync(process.argv[2],c.toBuffer('image/webp',88));if(process.argv[3])fs.writeFileSync(process.argv[3],c.toBuffer('image/png'));

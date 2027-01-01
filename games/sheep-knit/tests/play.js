@@ -1,0 +1,10 @@
+// 用真的拖动流程把每关织完：node play.js 起 止。途中试撤回、提示、退出再进、点一下自动找
+const {make,J}=require('./h.js'),{Gen}=require(J+'gen.js'),{Rules}=require(J+'rules.js'),{Levels}=require(J+'levels.js');
+for(let lv=+process.argv[2]||0;lv<(+process.argv[3]||40);lv++){const L=Levels[lv],cnt={};for(const c of L.g)cnt[parseInt(c,36)]=(cnt[parseInt(c,36)]||0)+1;const w={};L.cols.flat().forEach(([c,k])=>w[c]=(w[c]||0)+k);for(const k in cnt)if(cnt[k]!==w[k])throw new Error(lv+1+' 毛线数不对 '+k);
+ const a=make(390,844,.5);let tries=0,ok=false,pens=0,ex=0;while(!ok&&tries++<12){a.app.enter(lv);a.run(.1);if(tries>1){a.tap('again');a.run(.05);a.tap('again');a.run(.1)}const r=Gen.rng(lv*50+tries);let n=0;while(a.app.U.S.left&&!a.app.over){const U=a.app.U,m=Gen.pick(U.S,r,2);if(!m){a.run(.5);break}
+  if(n===4){const left=U.S.left;a.drag(m.f,m.i,m.cell);if(a.app.U.S.left===left&&m.cell>=0)throw new Error(lv+1+' 没织上');a.tap('undo');a.run(.05);if(a.app.U.S.left!==left)throw new Error(lv+1+' 撤回不对');n++;continue}
+  if(n===7){const s=JSON.stringify([a.app.U.S.pen,a.app.U.S.left]);a.tap('home');a.run(.05);a.tap('start');a.run(.1);if(JSON.stringify([a.app.U.S.pen,a.app.U.S.left])!==s)throw new Error(lv+1+' 接着织不对');n++;continue}
+  if(n===9){a.tap('hint');a.run(.1)}
+  const left=U.S.left,pen=U.S.pen.filter(Boolean).length;a.drag(m.f,m.i,m.cell);if(m.cell>=0&&a.app.U.S.left>=left)throw new Error(lv+1+' 拖了没反应 '+JSON.stringify([m.f,m.i,m.cell,a.app.toast]));if(m.cell<0){pens++;if(a.app.U.S.pen.filter(Boolean).length!==pen+1)throw new Error(lv+1+' 没进羊圈')}a.settle();n++}
+  a.run(1.6);if(a.app.over&&a.app.over.k==='win')ok=true;else if(a.app.over&&a.app.over.k==='stuck'){a.run(.4);a.tap('grow');ex++;a.run(.1);if(a.app.U.S.cap!==L.cap+1)throw new Error('加格不对')}}
+ if(!ok)throw new Error(lv+1+' 十二次都没织完');const vis=a.app.U.vis.every(Boolean);if(!vis)throw new Error(lv+1+' 有格子没画上');if(!a.store.done[lv]||a.store.cur)throw new Error(lv+1+' 没存上');a.run(.4);if(lv<39){a.tap('next');a.run(.05);if(a.app.U.lv!==lv+1)throw new Error('下一张不对')}console.log(lv+1,L.zh,'过','第',tries,'次','进圈',pens,'挤满',ex)}
