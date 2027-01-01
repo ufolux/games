@@ -24,6 +24,7 @@
 | [薅羊毛 / Shear Luck](https://skyfly.xyz/games/sheep-knit/) | 牵彩色的羊去织画，挨着织好的地方接着织，别把羊圈挤满。40 张画，还能织自己的照片。 | [`games/sheep-knit`](games/sheep-knit) |
 | [企鹅抱团 / Penguin Huddle](https://skyfly.xyz/games/penguin-huddle/) | 点一格冰台，同色的小企鹅滑上冰道绕圈，八只凑齐就抱团。60 关加无尽模式。 | [`games/penguin-huddle`](games/penguin-huddle) |
 | [小象搬沙 / Trunkful](https://skyfly.xyz/games/trunkful/) | 放小象上路，用鼻子吸走沙画底下同色的沙，把整幅画搬空。30 关。 | [`games/trunkful`](games/trunkful) |
+| [数一鼠二 / Mousetiply](https://skyfly.xyz/games/mousetiply/) | 小老鼠叠成三角，围住一块奶酪的三个数相乘，等于奶酪上的数。60 关，加每日一题和无尽模式。 | [`games/mousetiply`](games/mousetiply) |
 | [蚂蚁搬糖 / Sugar Ants](https://skyfly.xyz/games/sugar-ants/) | 点一辆小车，蚂蚁把同色的方糖一块块搬回来，位子只有五个。40 关。 | [`games/sugar-ants`](games/sugar-ants) |
 
 ## 目录
