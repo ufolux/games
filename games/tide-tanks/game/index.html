@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dfeee9"><title>潮汐水族箱 · Tide Tanks</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<header><a href="../" aria-label="Games" id="home">‹ 合集</a><div><span class="wordmark">TIDE TANKS</span><h1 id="title">潮汐水族箱</h1></div><button id="lang" class="pill">EN</button></header>
+<section class="hud"><div><small id="stageLabel">潮汐关卡</small><strong id="stage">01</strong></div><div class="progress"><small id="progressText"></small><div class="bar"><i id="bar"></i></div></div><button id="levels" class="pill">选关</button></section>
+<div class="board-card"><div class="board-top"><b id="goal">让海水恰到好处</b><span id="size"></span></div><div id="board"></div><div class="key"><span><i class="dot"></i><span id="waterLabel">海水</span></span><span><i class="ring"></i><span id="clueLabel">线索已满足</span></span></div></div>
+<section class="mode" aria-label="Mode"><button id="fill" class="active" aria-pressed="true"><i>≈</i><span id="fillLabel">注水 / 排水</span></button><button id="mark" aria-pressed="false"><i>×</i><span id="markLabel">标记空格</span></button></section>
+<section class="tools"><button id="undo"><i>↶</i><span id="undoLabel">撤销</span></button><button id="hint"><i>✧</i><span id="hintLabel">提示</span><small id="hintCount">3</small></button><button id="restart"><i>↻</i><span id="restartLabel">重来</span></button></section>
+<p class="help" id="help"></p><div role="status" class="toast" id="toast"></div>
+</main>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+<script src="levels.js"></script><script src="game.js"></script></body></html>
