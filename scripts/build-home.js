@@ -5,6 +5,8 @@
 // A game's own index.html keeps working by itself; its <title> and description are replaced here from info.json.
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), site = path.join(root, '_site');
 const SITE = 'https://skyfly.xyz/games/';
+// Visitor counts, shared by every site on skyfly.xyz. The file and its rules live in ufolux/ufolux.github.io
+const STATS = '<script src="/assets/stats.js" async></script>';
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fail = m => { console.error(m); process.exit(1); };
 const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
@@ -34,7 +36,8 @@ const seo = ({ slug, l, title, about, image, wide }) => `<title>${esc(title)}</t
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(about)}">
 <meta property="og:image" content="${SITE}${image}">
-<meta name="twitter:card" content="${wide ? 'summary_large_image' : 'summary'}">`;
+<meta name="twitter:card" content="${wide ? 'summary_large_image' : 'summary'}">
+${STATS}`;
 
 // ---- Home page
 const n = games.length;
