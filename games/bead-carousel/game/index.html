@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>彩珠转盘 · Bead Carousel</title><link rel="stylesheet" href="style.css"></head><body>
+<main class="app">
+<header><a href="../" data-t="home">‹ 合集</a><div class="brand"><small>BEAD CAROUSEL</small><h1 data-t="title">彩珠转盘</h1></div><button id="lang" aria-label="Language">EN</button></header>
+<section class="hud"><div><small data-t="stage">关卡</small><strong id="level">01</strong></div><div class="meter"><strong id="progressLabel"></strong><div class="progress"><i id="progress"></i></div></div><button id="levels" data-t="levels">选关</button></section>
+<section class="machine" aria-label="Prism sorting machine">
+<div class="machine-label"><span data-t="arch">彩虹收集器</span><span id="goalCount"></span></div>
+<svg id="dial" viewBox="0 0 360 259" role="img" aria-labelledby="dialTitle"><title id="dialTitle">Carousel</title><defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#506e82"/><stop offset=".45" stop-color="#182c48"/><stop offset="1" stop-color="#62879a"/></linearGradient>
+<radialGradient id="drum"><stop stop-color="#3b526b"/><stop offset=".7" stop-color="#22394f"/><stop offset="1" stop-color="#13263a"/></radialGradient>
+<radialGradient id="glass" cx="30%" cy="25%"><stop stop-color="#a8c7d0"/><stop offset=".35" stop-color="#58788f"/><stop offset="1" stop-color="#22374e"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="2"/></filter></defs>
+<path d="M 6 172 A 174 174 0 0 1 354 172" fill="none" stroke="#50788d" stroke-width="3"/>
+<g id="arcs"></g>
+<circle cx="180" cy="169" r="83" fill="url(#metal)" stroke="#90a8ad" stroke-width="2"/>
+<circle cx="180" cy="169" r="76" fill="url(#drum)" stroke="#121f33" stroke-width="3"/>
+<g id="rotor"></g><circle cx="180" cy="169" r="30" fill="url(#glass)" stroke="#9fb4bb" stroke-width="2"/><text id="bufferValue" x="180" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#f8ffff"></text><text id="bufferTitle" x="180" y="181" text-anchor="middle" font-size="8" fill="#e2eff5" font-weight="700"></text>
+<path d="M167 250 L167 258 L193 258 L193 250" fill="#7392a1" stroke="#182c48" stroke-width="3"/>
+<g id="sparkles" pointer-events="none"></g>
+</svg>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<section class="feed"><div class="feedhead"><span data-t="feed">珠盒 · 点击最上方</span><span id="remaining"></span></div><div class="lanes" id="lanes"></div></section>
+<div class="tools"><button id="undo"><span>↶</span><b data-t="undo">撤销</b></button><button id="hint"><span>✦</span><b data-t="hint">提示</b></button><button id="restart"><span>↻</span><b data-t="restart">重来</b></button></div>
+<p class="help" data-t="help"></p></main>
+<dialog id="modal"><div id="modalBody"></div></dialog>
+<script src="engine.js"></script><script src="game.js"></script></body></html>
