@@ -34,7 +34,7 @@ function levelData(level){
 }
 const key='petal-strings-v1';
 function read(){try{return JSON.parse(localStorage.getItem(key))||{};}catch{return {};}}
-let saved=read(),lang=saved.lang==='en'?'en':'zh',level=Math.min(30,Math.max(1,Number(saved.level)||1)),unlocked=Math.min(30,Math.max(level,Number(saved.unlocked)||1)),data=levelData(level),state=make(),history=[],selected=null,hinted=null,newSlot=null,timer,won=false;
+let saved=read(),lang=saved.lang==='en'||saved.lang==='zh'?saved.lang:/^zh/i.test(navigator.language||'')?'zh':'en',level=Math.min(30,Math.max(1,Number(saved.level)||1)),unlocked=Math.min(30,Math.max(level,Number(saved.unlocked)||1)),data=levelData(level),state=make(),history=[],selected=null,hinted=null,newSlot=null,timer,won=false;
 function make(){return {pos:data.lanes.map(()=>0),counts:data.orders.map(()=>0),basket:[]};}
 function valid(s){return s&&Array.isArray(s.pos)&&Array.isArray(s.counts)&&Array.isArray(s.basket)&&s.pos.length===data.lanes.length&&s.counts.length===data.orders.length&&s.pos.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=data.lanes[i].length)&&s.counts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=data.orders[i].length*4)&&s.basket.length<=data.cap&&s.basket.every(v=>Number.isInteger(v)&&v>=0&&v<colors.length)&&s.pos.reduce((a,b)=>a+b,0)===s.counts.reduce((a,b)=>a+b,0)+s.basket.length;}
 if(valid(saved.state)){state=saved.state;history=Array.isArray(saved.history)?saved.history.filter(valid).slice(-80):[];}

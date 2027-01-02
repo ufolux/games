@@ -2,5 +2,6 @@
   "order": 13,
   "name": {"zh": "房间收纳", "en": "Cozy Sort"},
   "about": {"zh": "从杂乱房间找出订单物品，别把七格临时收纳盒装满。30关，六种温馨房间。", "en": "Find requested objects in cozy cluttered rooms without filling the seven-slot holding tray. 30 levels, six room styles."},
+  "kind": {"zh": "找东西收纳小游戏", "en": "hidden object tidying game"},
   "color": "#bd8b78"
 }

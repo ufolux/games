@@ -9,7 +9,7 @@ with sync_playwright() as p:
     if os.environ.get('CHROME'):opts['executable_path']=os.environ['CHROME']
     for width,height in [(320,568),(390,844),(412,915)]:
         b=p.chromium.launch(**opts)
-        page=b.new_page(viewport={'width':width,'height':height},has_touch=True,is_mobile=True,device_scale_factor=2)
+        page=b.new_page(locale='zh-CN',viewport={'width':width,'height':height},has_touch=True,is_mobile=True,device_scale_factor=2)
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url)
         page.evaluate("localStorage.setItem('jade-tower-v1',JSON.stringify({level:1,unlocked:1,lang:'en',muted:true}))")

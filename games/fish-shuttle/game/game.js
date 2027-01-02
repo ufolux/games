@@ -8,8 +8,8 @@ en:{home:'Games',title:'Fish Shuttle',level:'LEVEL',progress:'Boarded',loop:'Loo
 };
 const key='fish-shuttle-v1';
 let data;try{data=JSON.parse(localStorage.getItem(key))}catch(e){}
-if(!data||!data.state||data.state.level<1||data.state.level>L.total||!data.state.queues){data={lang:'zh',unlocked:1,state:L.make(1),history:[]}}
-let lang=data.lang==='en'?'en':'zh', s=data.state, history=Array.isArray(data.history)?data.history:[], unlocked=Math.max(1,data.unlocked||1), dialogMode='', highlighted=-1, notice='';
+if(!data||!data.state||data.state.level<1||data.state.level>L.total||!data.state.queues){data={lang:'',unlocked:1,state:L.make(1),history:[]}}
+let lang=data.lang==='en'||data.lang==='zh'?data.lang:/^zh/i.test(navigator.language||'')?'zh':'en', s=data.state, history=Array.isArray(data.history)?data.history:[], unlocked=Math.max(1,data.unlocked||1), dialogMode='', highlighted=-1, notice='';
 const tr=k=>translations[lang][k];
 function save(){try{localStorage.setItem(key,JSON.stringify({lang,unlocked,state:s,history}))}catch(e){}}
 function fish(c,small=false){

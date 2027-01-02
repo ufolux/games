@@ -7,7 +7,7 @@ en:{title:'Jade Tower',level:'LEVEL',progress:'CLEARED',time:'TIME',drag:'DRAG T
 };
 const glyphs=['✦','☯','❖','✿','☀','☾','竹','山','水','雲','星','風'],colors=['#286a58','#ae4b37','#296790','#934c82','#b46d20','#537873','#2a7353','#9d5841','#306f9c','#6b5b84','#a86523','#37665e'];
 let lang='zh',muted=false,unlocked=1,level=1,seconds=0,started=false,won=false,columns=[],total=0,selected=null,hints=[],rotation=0,particles=[],faces=[],W=0,H=0,dpr=1,geo=null,lastFrame=0,gesture=null,toastTimer=0,winTimer=0,velocity=0,raf=0,preferReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{let data=JSON.parse(localStorage.getItem(storeKey)||'{}');lang=data.lang==='en'?'en':'zh';muted=!!data.muted;unlocked=Math.min(model.LEVELS,Math.max(1,Number(data.unlocked)||1));level=Math.min(unlocked,Math.max(1,Number(data.level)||1));}catch{}
+try{let data=JSON.parse(localStorage.getItem(storeKey)||'{}');lang=data.lang==='en'||data.lang==='zh'?data.lang:/^zh/i.test(navigator.language||'')?'zh':'en';muted=!!data.muted;unlocked=Math.min(model.LEVELS,Math.max(1,Number(data.unlocked)||1));level=Math.min(unlocked,Math.max(1,Number(data.level)||1));}catch{}
 const tr=k=>strings[lang][k];
 function save(){try{localStorage.setItem(storeKey,JSON.stringify({lang,muted,unlocked,level}));}catch{}}
 function localize(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=tr('title');document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));$('language').textContent=lang==='en'?'中文':'EN';$('sound').textContent=muted?'♪̸':'♫';$('sound').setAttribute('aria-pressed',String(!muted));}

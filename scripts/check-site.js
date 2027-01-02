@@ -1,10 +1,10 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '../_site');
 let bad = 0, n = 0;
-for (const dir of ['.', ...fs.readdirSync(root).filter(d => fs.statSync(path.join(root, d)).isDirectory())]) {
+for (const dir of fs.readdirSync(root, { recursive: true }).filter(f => path.basename(f) === 'index.html').map(f => path.dirname(f))) {
   const page = path.join(root, dir, 'index.html');
   if (!fs.existsSync(page)) continue;
   for (const [, url] of fs.readFileSync(page, 'utf8').matchAll(/<(?:script|link|img|a)\b[^>]*?(?:src|href)="([^"]+)"/g)) {
-    if (/^(https?:|#)/.test(url)) continue;
+    if (/^(https?:|#|data:)/.test(url) || url === '/') continue;
     n++;
     const file = path.join(root, dir, url.endsWith('/') ? url + 'index.html' : url);
     if (!fs.existsSync(file)) { bad++; console.error(`${dir}/index.html: missing ${url}`); }

@@ -5,7 +5,7 @@ const dom=new JSDOM(html,{runScripts:'outside-only',url:'https://example.test/ga
 const w=dom.window, d=w.document;
 w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
 w.HTMLDialogElement.prototype.close=function(){this.open=false};
-w.eval(['art.js','game.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'));
+Object.defineProperty(w.navigator,'language',{value:'zh-CN'});w.eval(['art.js','game.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n'));
 const get=()=>JSON.parse(w.localStorage.getItem('cozy-sort-v1')), click=id=>d.getElementById(id).click();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{

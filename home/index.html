@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
-<title>小游戏合集</title>
-<meta name="description" content="打开就能玩的网页小游戏，中英双语，手机和电脑都行。Small browser games in Chinese and English, free to play on a phone or computer.">
+<!--seo-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffc933">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=ZCOOL+KuaiLe&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -17,16 +17,17 @@ header{display:flex;gap:16px;align-items:center;justify-content:space-between;pa
 h1,h2{font-family:"Lilita One","ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;line-height:1.1;margin:0}
 h1{font-size:clamp(36px,7vw,64px)}
 header p{margin:8px 0 0}
-button{flex:none;min-width:84px;height:44px;border:3px solid #2b1a3d;border-radius:22px;background:#fff;color:#2b1a3d;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(12px,2vw,24px);padding-bottom:64px}
+#lang{flex:none;display:grid;place-items:center;min-width:84px;height:44px;padding:0 14px;text-decoration:none;border:3px solid #2b1a3d;border-radius:22px;background:#fff;color:#2b1a3d;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(12px,2vw,24px);padding-bottom:40px}
 .card{display:block;background:#fff;color:inherit;text-decoration:none;border-radius:22px;overflow:hidden;padding-bottom:16px}
 .card h2{font-size:26px;padding:14px 16px 0}
 .card small{font-size:15px;color:#6b5a7c;margin-inline-start:8px}
 .card p{margin:6px 16px 0;font-size:15px}
+footer{max-width:1240px;margin:auto;padding:0 max(16px,4vw) 40px}footer a{color:inherit}
 .pic{aspect-ratio:1;background:var(--c);overflow:hidden}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
 .card:hover img{transform:scale(1.04)}
-a:focus-visible,button:focus-visible{outline:4px solid #2b1a3d;outline-offset:3px}
+a:focus-visible,footer a:focus-visible{outline:4px solid #2b1a3d;outline-offset:3px}
 @media(max-width:600px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.card h2{font-size:20px;padding:10px 12px 0}.card small{display:block;margin:2px 0 0;font-size:13px}.card p{margin:4px 12px 0;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}}
 </style>
@@ -35,19 +36,21 @@ a:focus-visible,button:focus-visible{outline:4px solid #2b1a3d;outline-offset:3p
 <header>
 <div><h1><span lang="zh-CN">小游戏合集</span><span lang="en">Small games</span></h1>
 <p lang="zh-CN"><!--count--> 款打开就能玩，不用下载。</p><p lang="en"><!--count--> games that open and play, no download.</p></div>
-<button id="lang" type="button">English</button>
+<a id="lang" href="zh/">中文</a>
 </header>
 <main>
 <!--games-->
 </main>
+<footer><a href="/"><span lang="zh-CN">SkyFly 的其他工具和网站</span><span lang="en">More tools and sites on SkyFly</span></a></footer>
 <script>
 {
-  const root = document.documentElement, b = document.getElementById('lang'), KEY = 'games-home-lang';
-  const show = l => { root.dataset.l = l; root.lang = l === 'zh' ? 'zh-CN' : 'en'; b.textContent = l === 'zh' ? 'English' : '中文'; document.title = l === 'zh' ? '小游戏合集' : 'Small games'; };
+  // This address shows each reader's own language. zh/ is always Chinese.
+  const root = document.documentElement, b = document.getElementById('lang'), KEY = 'games-home-lang', fixed = root.hasAttribute('data-fixed');
   let l = null; try { l = localStorage.getItem(KEY); } catch (e) {}
-  if (l !== 'zh' && l !== 'en') l = (navigator.language || 'zh').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-  show(l);
-  b.addEventListener('click', () => { l = l === 'zh' ? 'en' : 'zh'; show(l); try { localStorage.setItem(KEY, l); } catch (e) {} });
+  if (fixed) l = 'zh'; else if (l !== 'zh' && l !== 'en') l = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  if (!fixed && l === 'zh') { root.dataset.l = l; root.lang = 'zh-CN'; document.title = '<!--title-zh-->'; }
+  b.textContent = l === 'zh' ? 'English' : '中文'; b.href = fixed ? '../' : l === 'zh' ? './' : 'zh/';
+  b.addEventListener('click', () => { try { localStorage.setItem(KEY, l === 'zh' ? 'en' : 'zh'); } catch (e) {} });
 }
 </script>
 </body>

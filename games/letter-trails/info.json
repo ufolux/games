@@ -2,5 +2,6 @@
   "order": 17,
   "name": {"zh":"寻字小径","en":"Letter Trails"},
   "about": {"zh":"沿着数字线索在方格里寻路，串起隐藏的文字。独立中英文谜题，轻松练习逻辑。","en":"Follow row and column clues, rule out dead ends, and uncover hidden messages. Independent English and Chinese puzzles."},
+  "kind": {"zh": "文字路径推理谜题", "en": "word path logic puzzle"},
   "color":"#3c746e"
 }

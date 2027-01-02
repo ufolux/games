@@ -6,7 +6,7 @@ with sync_playwright() as playwright:
  browser=playwright.chromium.launch(executable_path=os.environ.get('CHROME','/tmp/chromium'),args=['--no-sandbox'])
  for w,h in [(320,568),(390,844),(430,932),(844,390),(1280,900)]:
   mobile=w<1000
-  page=browser.new_page(viewport={'width':w,'height':h},has_touch=mobile,is_mobile=mobile,device_scale_factor=1)
+  page=browser.new_page(locale='zh-CN',viewport={'width':w,'height':h},has_touch=mobile,is_mobile=mobile,device_scale_factor=1)
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(url)
   assert page.evaluate('document.body.scrollWidth<=innerWidth')

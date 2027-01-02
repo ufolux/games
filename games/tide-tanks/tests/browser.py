@@ -5,7 +5,7 @@ url=(Path(__file__).resolve().parents[1]/'game/index.html').as_uri()
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROME','/tmp/chromium'),args=['--no-sandbox'])
  for w,h in [(320,568),(390,844),(430,932),(844,390),(1280,900)]:
-  pg=b.new_page(viewport={'width':w,'height':h},has_touch=w<900,is_mobile=w<900);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto(url)
+  pg=b.new_page(locale='zh-CN',viewport={'width':w,'height':h},has_touch=w<900,is_mobile=w<900);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.goto(url)
   assert pg.evaluate('document.body.scrollWidth<=innerWidth')
   state=lambda:pg.evaluate("JSON.parse(localStorage.getItem('tide-tanks-v1')).state")
   def tap(k):

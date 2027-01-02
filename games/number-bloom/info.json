@@ -2,5 +2,6 @@
   "order": 15,
   "name": {"zh":"数字花园","en":"Number Bloom"},
   "about": {"zh":"点击相邻同值数字，将它们合并成更大的数字。挑战关卡目标，或在无尽模式刷新纪录。","en":"Tap neighboring equal numbers to bloom into bigger tiles. Beat stage goals or chase a high score in endless mode."},
+  "kind": {"zh": "数字合成小游戏", "en": "number merge puzzle"},
   "color":"#5c9c8d"
 }

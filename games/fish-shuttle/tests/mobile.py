@@ -7,7 +7,7 @@ GAME = (Path(__file__).resolve().parents[1] / 'game/index.html').as_uri()
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/chromium'), args=['--no-sandbox'])
     for width, height in [(320, 568), (360, 640), (390, 844), (430, 932)]:
-        page = browser.new_page(viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True)
+        page = browser.new_page(locale='zh-CN',viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True)
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(GAME)

@@ -8,5 +8,6 @@
     "zh": "每行、每列、每种颜色坐一只河豚，谁也不挨着谁。60 关。",
     "en": "One puffer per row, column and colour, and no two may touch. 60 levels."
   },
+  "kind": {"zh": "一行一列一只的逻辑谜题", "en": "Queens-style logic puzzle"},
   "color": "#2a9c8c"
 }

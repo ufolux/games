@@ -26,7 +26,7 @@ def state(page):
 
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
-    page=browser.new_page(viewport={'width':360,'height':640},device_scale_factor=2,has_touch=True,is_mobile=True)
+    page=browser.new_page(locale='zh-CN',viewport={'width':360,'height':640},device_scale_factor=2,has_touch=True,is_mobile=True)
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto(URL)
@@ -61,7 +61,7 @@ with sync_playwright() as p:
     assert page.locator('h1').inner_text()=='Petal Strings'
     assert page.evaluate('document.body.scrollWidth===innerWidth')
     assert not errors, errors
-    desktop=browser.new_page(viewport={'width':1280,'height':820})
+    desktop=browser.new_page(locale='zh-CN',viewport={'width':1280,'height':820})
     desktop.goto(URL)
     x,y=point(desktop,src);tx,ty=point(desktop,dst)
     desktop.mouse.move(x,y);desktop.mouse.down();desktop.mouse.move(tx,ty,steps=10);desktop.mouse.up()

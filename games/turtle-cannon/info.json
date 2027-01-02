@@ -8,5 +8,6 @@
     "zh": "两只石龟驮着宝塔隔山开炮，炮弹穿门变一大片。30 关。",
     "en": "Two stone turtles duel over a mountain, and gates turn one shot into many. 30 levels."
   },
+  "kind": {"zh": "回合制炮击小游戏", "en": "turn-based artillery game"},
   "color": "#d8432f"
 }
