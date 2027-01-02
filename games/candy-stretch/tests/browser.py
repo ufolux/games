@@ -5,7 +5,7 @@ url=(Path(__file__).resolve().parents[1]/'game/index.html').as_uri()
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROME','/tmp/chromium'),args=['--no-sandbox'])
     for w,h in [(320,568),(390,844),(430,932),(844,390),(1280,900)]:
-        page=browser.new_page(viewport={'width':w,'height':h},has_touch=w!=1280,is_mobile=w!=1280,reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':w,'height':h},has_touch=w!=1280,is_mobile=w!=1280,reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url);page.wait_for_timeout(100)
         assert page.evaluate('document.body.scrollWidth<=innerWidth'),(w,h)

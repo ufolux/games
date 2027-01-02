@@ -11,7 +11,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(**config)
  for w,h in [(320,568),(360,640),(390,844),(430,932),(844,390),(1280,900)]:
   touch=w<900
-  page=browser.new_page(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,reduced_motion='reduce')
+  page=browser.new_page(locale='zh-CN',viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,reduced_motion='reduce')
   errors=[];page.on('pageerror',lambda error: errors.append(str(error)))
   page.goto(url)
   state=lambda:page.evaluate("JSON.parse(localStorage.getItem('bead-carousel-v1'))")

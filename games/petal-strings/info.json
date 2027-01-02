@@ -2,5 +2,6 @@
   "order": 16,
   "name": {"zh": "花串物语", "en": "Petal Strings"},
   "about": {"zh": "在花房里整理缤纷花朵，把它们编成同色花串。30关，巧用有限花篮，解锁新花色。", "en": "Thread colorful blossoms into matching garlands in a sunlit flower studio. 30 puzzles with limited basket space and changing color orders."},
+  "kind": {"zh": "花朵整理收集小游戏", "en": "flower sorting puzzle"},
   "color": "#8a9d80"
 }

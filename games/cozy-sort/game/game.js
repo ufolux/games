@@ -13,7 +13,7 @@ const themes=[
 function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let stored={};try{stored=JSON.parse(localStorage.getItem(SAVE)||'{}')||{}}catch{}
-let lang=stored.lang==='en'?'en':'zh',unlocked=Math.max(1,Math.min(MAX,+stored.unlocked||1)),stars=stored.stars||{},level=Math.max(1,Math.min(unlocked,+stored.level||1));
+let lang=stored.lang==='en'||stored.lang==='zh'?stored.lang:/^zh/i.test(navigator.language||'')?'zh':'en',unlocked=Math.max(1,Math.min(MAX,+stored.unlocked||1)),stars=stored.stars||{},level=Math.max(1,Math.min(unlocked,+stored.level||1));
 let state,history=[],busy=false,toastTimer,revision=0;
 const tr=k=>T[lang][k],name=k=>ART[k][lang==='zh'?0:1];
 function persist(){try{localStorage.setItem(SAVE,JSON.stringify({lang,unlocked,stars,level,state}))}catch{}}

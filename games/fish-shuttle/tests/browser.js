@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),path=require('path'),assert=require('node
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']});
 for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
- const page=await browser.newPage({viewport,hasTouch:viewport.width<500});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ const page=await browser.newPage({locale:'zh-CN',viewport,hasTouch:viewport.width<500});const errs=[];page.on('pageerror',e=>errs.push(e.message));
  await page.goto('file://'+path.resolve(__dirname,'../game/index.html'));await page.locator('#lang').click();assert.equal(await page.locator('html').getAttribute('lang'),'en');
  await page.locator('#hint').click();assert.equal(await page.locator('.hinted').count(),1);
  await page.locator('.hinted').click();await page.locator('#undo').click();

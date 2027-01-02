@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),{JSDOM}=require('jsdom');
 const root=path.join(__dirname,'../game'),dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'outside-only',url:'https://example.test/petal-strings/?test=1'});
 const w=dom.window,d=w.document; w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};
-const click=s=>d.querySelector(s).click(),wait=ms=>new Promise(r=>setTimeout(r,ms)); w.eval(fs.readFileSync(path.join(root,'game.js'),'utf8'));
+const click=s=>d.querySelector(s).click(),wait=ms=>new Promise(r=>setTimeout(r,ms)); Object.defineProperty(w.navigator,'language',{value:'zh-CN'});w.eval(fs.readFileSync(path.join(root,'game.js'),'utf8'));
 (async()=>{
  click('#lang');assert.equal(d.documentElement.lang,'en');
  click('[data-lane="0"]');click('[data-basket="0"]');assert.equal(w.__petal.state.basket.length,1);

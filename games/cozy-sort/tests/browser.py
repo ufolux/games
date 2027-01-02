@@ -8,7 +8,7 @@ with sync_playwright() as p:
     if os.environ.get('CHROME'): opts['executable_path'] = os.environ['CHROME']
     browser = p.chromium.launch(**opts)
     for viewport in [{'width': 390, 'height': 844}, {'width': 1280,'height': 900}]:
-        page = browser.new_page(viewport=viewport, has_touch=viewport['width']<500, is_mobile=viewport['width']<500)
+        page = browser.new_page(locale='zh-CN',viewport=viewport, has_touch=viewport['width']<500, is_mobile=viewport['width']<500)
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)

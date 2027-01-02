@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
-    page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
+    page=browser.new_page(locale='zh-CN',viewport={'width':390,'height':844},device_scale_factor=1)
     page.on('pageerror',lambda e: print('PAGE ERROR:',e))
     url=(base/'game/index.html').as_uri()+'?test=1'
     page.goto(url)

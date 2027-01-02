@@ -8,5 +8,6 @@
     "zh": "经营火箭站：排队、买票、穿宇航服，坐满就发射。三座站。",
     "en": "Run a rocket station: tickets, suits, seats, lift-off. Three stations."
   },
+  "kind": {"zh": "火箭站经营小游戏", "en": "rocket station tycoon game"},
   "color": "#3d4db8"
 }

@@ -8,5 +8,6 @@
     "zh": "点两只小动物，它们就互换座位，让每条龙舟只坐一种。50 关，还能赛龙舟、两人同屏。",
     "en": "Tap two animals to trade seats until every dragon boat has one kind. 50 levels, races and two players."
   },
+  "kind": {"zh": "换座位归类小游戏", "en": "seat swapping sort puzzle"},
   "color": "#2b9aa3"
 }

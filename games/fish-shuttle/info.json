@@ -2,5 +2,6 @@
   "order": 14,
   "name": {"zh":"鱼鱼环游","en":"Fish Shuttle"},
   "about": {"zh":"派出彩色鱼群登上同色小船，小船满员离港，别让环游水道堵塞。30关益智挑战。","en":"Dispatch colorful schools to matching shuttles as full boats depart. Keep the lagoon loop clear across 30 puzzle levels."},
+  "kind": {"zh": "颜色配对运鱼小游戏", "en": "color matching puzzle game"},
   "color":"#297b88"
 }

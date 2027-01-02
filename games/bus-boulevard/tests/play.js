@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),{JSDOM}=require('jsdom');
 const root=path.join(__dirname,'../game'),dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'outside-only',url:'https://example.test/'});
 const w=dom.window,d=w.document;w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};
-w.eval(fs.readFileSync(path.join(root,'game.js'),'utf8'));
+Object.defineProperty(w.navigator,'language',{value:'zh-CN'});w.eval(fs.readFileSync(path.join(root,'game.js'),'utf8'));
 const get=()=>JSON.parse(w.localStorage.getItem('bus-boulevard-v1')),click=id=>d.getElementById(id).click(),car=id=>d.querySelector('[data-id="'+id+'"]').click();
 const free=(c,s)=>{let [dx,dy]=[[1,0],[0,1],[-1,0],[0,-1]][c.dir];for(let x=c.x+dx,y=c.y+dy;x>=0&&y>=0&&x<s.size&&y<s.size;x+=dx,y+=dy)if(s.cars.some(a=>a.x===x&&a.y===y))return false;return true};
 click('lang');assert.equal(d.documentElement.lang,'en');const first=get().state;
