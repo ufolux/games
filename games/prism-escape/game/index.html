@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102c41"><title>彩砖出逃 · Prism Escape</title><link rel="stylesheet" href="style.css"></head><body>
+<main class="app">
+<header><a href="../" data-t="home">‹ 游戏合集</a><div class="brand"><small>PRISM ESCAPE</small><h1 data-t="title">彩砖出逃</h1></div><button id="lang" aria-label="Language">EN</button></header>
+<section class="hud"><div><small data-t="level">关卡</small><strong id="level"></strong></div><div class="progress"><strong id="remaining"></strong><div class="track"><i id="progress"></i></div></div><button id="levels" data-t="levels">选关</button></section>
+<section class="play"><div class="board-frame"><div id="board" class="board" aria-label="Puzzle board"><div id="grid"></div><div id="gates"></div><div id="pieces"></div></div></div><div id="toast" role="status" aria-live="polite"></div></section>
+<div class="guide"><span id="guide" data-t="help">拖动彩砖，沿箭头通过同色出口。</span><div id="arrows" class="arrows"><button id="minus" aria-label="Left / up" disabled>←</button><button id="plus" aria-label="Right / down" disabled>→</button></div></div>
+<section class="actions"><button id="undo"><span>↶</span><b data-t="undo">撤销</b></button><button id="hint"><span>✧</span><b data-t="hint">提示</b></button><button id="reset"><span>⟳</span><b data-t="reset">重来</b></button></section>
+<p class="tip" data-t="tip">轻点能直接出逃的彩砖即可离场；也可先挪开障碍物。</p>
+</main><dialog id="dialog"><div id="dialogBody"></div></dialog><script src="engine.js"></script><script src="game.js"></script></body></html>

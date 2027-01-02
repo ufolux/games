@@ -4,6 +4,10 @@
 
 | 游戏 | 玩法 | 源码 |
 | --- | --- | --- |
+| [彩珠转盘 / Bead Carousel](https://skyfly.xyz/games/bead-carousel/) | 投放彩珠，旋转收集，逐层解开彩虹弧格。30关，巧用有限缓冲区。 | [`games/bead-carousel`](games/bead-carousel) |
+| [潮汐水族箱 / Tide Tanks](https://skyfly.xyz/games/tide-tanks/) | 调节不规则水箱里的水位，让每行每列的注水数符合线索。30关独一解谜题。 | [`games/tide-tanks`](games/tide-tanks) |
+| [星糖方阵 / Candy Stretch](https://skyfly.xyz/games/candy-stretch/) | 把数字星糖拉成指定面积的矩形，化成闪亮碎片。40 关变幻棋盘，支持滑动、点选和提示。 | [`games/candy-stretch`](games/candy-stretch) |
+| [彩砖出逃 / Prism Escape](https://skyfly.xyz/games/prism-escape/) | 沿着箭头滑动彩色积木，穿过对应颜色的出口。40 关渐进式益智挑战。 | [`games/prism-escape`](games/prism-escape) |
 | [巴士出库 / Bus Boulevard](https://skyfly.xyz/games/bus-boulevard/) | 避开拥堵，调度彩色巴士，接走所有乘客。30 关，四个上客车位。 | [`games/bus-boulevard`](games/bus-boulevard) |
 | [玉环叠塔 / Jade Tower](https://skyfly.xyz/games/jade-tower/) | 旋转金色环塔，寻找相同的露顶玉牌，让整座塔在碎片飞舞中逐层消失。24 关。 | [`games/jade-tower`](games/jade-tower) |
 | [一笔成金 / Golden Stroke](https://skyfly.xyz/games/golden-stroke/) | 沿木刻纹路一笔画到底，每条边只走一次。12 款精巧图案，支持拖动、撤销与提示。 | [`games/golden-stroke`](games/golden-stroke) |
